@@ -138,8 +138,21 @@ to ship a subtly wrong logo.
 - `logo-white.svg` is the one in use: white wordmark, two-tone mark, made for a
   dark surface. It appears as the title lockup, the outro, and a 42%-opacity
   watermark on every content scene.
+- `github-star-fill-24.svg` is GitHub's `star-fill-24` from
+  [primer/octicons](https://github.com/primer/octicons), MIT. The outro pairs a
+  single animated star with the count -- `star 29.2K` -- the same idiom GitHub
+  uses beside a repo.
 - The title's year uses a `#0194E2 -> #43C9ED` gradient, the same two tones as the
   logo's arcs.
+- The outro's star is animated vector, **not a GIF**. A GIF is capped at 256
+  colours and bands against the dark gradient, softens when scaled to 1080px, and
+  adds a third-party asset to licence.
+- It is **one** star, because that is what GitHub shows beside a count. A row of
+  five same-size stars reads as a 5-star *rating* instead.
+- A counting number keeps the unit of its destination (`0.0K -> 29.2K`), rather
+  than reformatting per frame. Without that, the star count walked
+  `6,229 -> 12.4K -> 29.2K` and the all-time download figure walked commas, then
+  K, then M, then B, mid-animation. See `compactLockedTo` in `theme.ts`.
 
 ## Download data: where it comes from
 

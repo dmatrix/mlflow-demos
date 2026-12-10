@@ -8,6 +8,7 @@ import { RankedRows } from "../components/RankedRows";
 import { TwoSeriesRows } from "../components/TwoSeriesRows";
 import { NameWall } from "../components/NameWall";
 import { Logo, LogoMark } from "../components/Logo";
+import { StarCount } from "../components/StarCount";
 import { COLORS, compact, withCommas } from "../theme";
 import type { Wrapped } from "../data";
 
@@ -335,10 +336,14 @@ export const InstallersScene: React.FC<P> = ({ data }) => {
   );
 };
 
-/** 13. Outro. */
+/** 13. Outro -- the star burst, the count, and the sign-off. */
 export const OutroScene: React.FC<P> = ({ data }) => {
   const frame = useCurrentFrame();
-  const o = interpolate(frame, [20, 50], [0, 1], {
+  const thanks = interpolate(frame, [96, 126], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const signoff = interpolate(frame, [132, 162], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -355,27 +360,19 @@ export const OutroScene: React.FC<P> = ({ data }) => {
         textAlign: "center",
       }}
     >
-      <Logo width={420} />
+      <Logo width={360} />
+      <div style={{ height: 86 }} />
+      <StarCount
+        value={data.code.stars}
+        label="stars on github.com/mlflow/mlflow"
+        delay={14}
+      />
       <div
         style={{
-          fontSize: 180,
-          fontWeight: 800,
-          color: COLORS.brand,
-          letterSpacing: -6,
-          marginTop: 76,
-        }}
-      >
-        {compact(data.code.stars)}
-      </div>
-      <div style={{ fontSize: 44, color: COLORS.textSecondary, marginTop: 12 }}>
-        stars on github.com/mlflow/mlflow
-      </div>
-      <div
-        style={{
-          fontSize: 62,
+          fontSize: 54,
           fontWeight: 700,
-          marginTop: 90,
-          opacity: o,
+          marginTop: 72,
+          opacity: thanks,
           lineHeight: 1.3,
         }}
       >
@@ -385,7 +382,15 @@ export const OutroScene: React.FC<P> = ({ data }) => {
         <br />
         spoke and asked questions.
       </div>
-      <div style={{ fontSize: 48, color: COLORS.brand, marginTop: 70, opacity: o, fontWeight: 700 }}>
+      <div
+        style={{
+          fontSize: 48,
+          color: COLORS.brand,
+          marginTop: 56,
+          opacity: signoff,
+          fontWeight: 700,
+        }}
+      >
         See you in {data.meta.year + 1}.
       </div>
     </div>

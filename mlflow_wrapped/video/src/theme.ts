@@ -95,3 +95,21 @@ export function compact(n: number): string {
 export function withCommas(n: number): string {
   return (n ?? 0).toLocaleString("en-US");
 }
+
+/**
+ * Compact `shown`, but in the unit that `target` will end in.
+ *
+ * A counting number must not change unit mid-animation. Formatting each frame's
+ * value on its own magnitude makes a count-up to 29,179 read
+ * "6,229" -> "12.4K" -> "29.2K", and one to 1,246,383,032 walk through commas,
+ * then K, then M, then B. Locking the unit to the destination gives a single
+ * smooth ramp: "0.0K" -> "29.2K".
+ */
+export function compactLockedTo(shown: number, target: number): string {
+  if (Number.isNaN(shown) || Number.isNaN(target)) return "--";
+  const abs = Math.abs(target);
+  if (abs >= 1_000_000_000) return `${(shown / 1_000_000_000).toFixed(1)}B`;
+  if (abs >= 1_000_000) return `${(shown / 1_000_000).toFixed(1)}M`;
+  if (abs >= 10_000) return `${(shown / 1_000).toFixed(1)}K`;
+  return shown.toLocaleString("en-US");
+}
