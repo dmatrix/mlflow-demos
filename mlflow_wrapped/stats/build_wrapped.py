@@ -5,6 +5,7 @@ Run the two pullers first, then this:
 
     python3 mlflow_wrapped_stats.py  --year 2026
     python3 mlflow_youtube_stats.py  --year 2026
+    python3 mlflow_pypi_stats.py     --year 2026
     python3 build_wrapped.py         --year 2026
 
 Output:
@@ -34,6 +35,40 @@ TOP_N_AUTHORS = 6
 # Raise it only after re-rendering the FirstTimers still and checking the
 # bottom edge -- chip widths vary with handle length.
 FIRST_TIMER_WALL = 48
+
+
+# Installer names worth naming on screen. "unknown" is a real bucket in the data
+# but says nothing to a viewer, and the long tail is rounding error.
+NAMED_INSTALLERS = ["pip", "uv", "poetry", "Bazel", "Nexus"]
+
+
+def downloads_block(pypi: dict) -> dict:
+    """Shape the PyPI pull for the video.
+
+    Carries only the `mlflow` package's figures. The other two distributions are
+    deliberately left out: `mlflow` depends on both, so putting three numbers on
+    screen invites a viewer to add them, which triple-counts one install.
+    """
+    h = pypi["headline"]
+    inst = pypi["installers"]
+    tw = pypi["trend_warning"]
+    by_inst = inst["by_installer"]
+    return {
+        "package": h["package"],
+        "this_year": h["downloads"],
+        "prior_year": h["prior_year_same_window"],
+        "yoy_growth_pct": h["yoy_growth_pct"],
+        "all_time": h["all_time"],
+        "first_seen_year": (h["first_seen"] or "")[:4],
+        "by_month": pypi["packages"]["mlflow"]["by_month"],
+        "uv_share_pct": inst["uv_share_pct"],
+        "installers": [{"label": name, "count": by_inst[name]}
+                       for name in NAMED_INSTALLERS if by_inst.get(name)],
+        # Surfaced so the beat can be re-checked, and so nobody writes a
+        # "momentum" line over a year that stepped down in H2.
+        "largest_monthly_drop_pct": tw["largest_month_over_month_drop_pct"],
+        "largest_monthly_drop_month": tw["month"],
+    }
 
 
 def version_span(tags: list[str]) -> dict:
@@ -72,6 +107,7 @@ def load(path: pathlib.Path) -> dict:
 def build(year: int) -> dict:
     gh = load(OUT_DIR / f"stats-{year}.json")
     yt = load(OUT_DIR / f"youtube-{year}.json")
+    pypi = load(OUT_DIR / f"pypi-{year}.json")
 
     g, p, r = gh["headline"], gh["people"], gh["rhythm"]
     y = yt["headline"]
@@ -85,7 +121,8 @@ def build(year: int) -> dict:
             "year": year,
             "built_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
             "github_window": gh["meta"]["window"],
-            "sources": [gh["meta"]["source"], yt["meta"]["source"]],
+            "sources": [gh["meta"]["source"], yt["meta"]["source"],
+                        pypi["meta"]["source"]],
             "verify_before_publishing": (
                 "Every number here is machine-pulled. Read "
                 f"out/wrapped-factsheet-{year}.md and confirm the names and the "
@@ -145,15 +182,17 @@ def build(year: int) -> dict:
             ],
             "top_video": (yt["top_viewed"] or [{}])[0],
         },
+        "downloads": downloads_block(pypi),
     }
 
 
 def factsheet_bundle(year: int) -> str:
-    gh_md = (OUT_DIR / f"factsheet-{year}.md").read_text()
-    yt_md = (OUT_DIR / f"youtube-factsheet-{year}.md").read_text()
+    parts = [(OUT_DIR / f"factsheet-{year}.md").read_text(),
+             (OUT_DIR / f"youtube-factsheet-{year}.md").read_text(),
+             (OUT_DIR / f"pypi-factsheet-{year}.md").read_text()]
     return (f"# MLflow Wrapped {year} -- combined fact sheet\n\n"
-            "Read both halves and sign off before rendering. Numbers are pulled, "
-            "framing is yours.\n\n---\n\n" + gh_md + "\n\n---\n\n" + yt_md)
+            "Read all three parts and sign off before rendering. Numbers are "
+            "pulled, framing is yours.\n\n---\n\n" + "\n\n---\n\n".join(parts))
 
 
 def main() -> int:
@@ -177,6 +216,10 @@ def main() -> int:
     print(f"  {c['authors']} authors, {c['first_timers']} of them brand new")
     print(f"  {c['releases']} stable releases, {c['release_first']} to {c['release_last']}")
     print(f"  {v['published']} videos, {v['views']:,} views, {v['minutes']:,} minutes")
+    d = payload["downloads"]
+    print(f"  {d['this_year']:,} downloads of `{d['package']}` "
+          f"(+{d['yoy_growth_pct']}%), {d['all_time']:,} all time")
+    print(f"  uv is {d['uv_share_pct']}% of pip-or-uv installs")
     return 0
 
 

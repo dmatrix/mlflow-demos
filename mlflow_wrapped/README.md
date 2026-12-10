@@ -1,8 +1,8 @@
 # MLflow Wrapped
 
 A Spotify-Wrapped-style year-in-review video for MLflow, rendered from real
-GitHub and YouTube data. Vertical 1080x1920, 1:53, built for the LinkedIn feed
-and YouTube Shorts.
+GitHub, YouTube and PyPI data. Vertical 1080x1920, 2:10, built for the LinkedIn
+feed and YouTube Shorts.
 
 Modelled on the [Apache Spark Wrapped 2026][spark] post: one headline stat, a
 handful of highlight beats, named shoutouts, and a teaser close. The craft is
@@ -17,16 +17,17 @@ mlflow_wrapped/
   stats/
     mlflow_wrapped_stats.py   # GitHub: PRs, authors, reviewers, releases, commit hours
     mlflow_youtube_stats.py   # YouTube: webinars, meetups, ambassadors, series, shorts
-    build_wrapped.py          # merges both into the video's payload
+    mlflow_pypi_stats.py      # PyPI: downloads, YoY, all-time, installer split
+    build_wrapped.py          # merges all three into the video's payload
     cache/                    # raw pulls, so reruns are cheap (gitignored)
     out/                      # stats JSON + fact sheets for human review
   video/
     src/
       theme.ts                # validated palette + mark specs
       data.ts                 # the payload's TypeScript contract
-      Wrapped.tsx             # the running order (13 scenes, retime here)
+      Wrapped.tsx             # the running order (15 scenes, retime here)
       Root.tsx                # composition registration
-      scenes/index.tsx        # the 13 scenes, one component each
+      scenes/index.tsx        # the 15 scenes, one component each
       components/             # Scene frame, hero number, charts, name wall
     public/
       wrapped-<year>.json     # the payload the video renders
@@ -41,9 +42,10 @@ The Python side is stdlib-only -- no `uv sync` needed for this directory.
 ```bash
 cd mlflow_wrapped/stats
 
-# 1. Pull the data. Both cache aggressively; rerun freely.
+# 1. Pull the data. All three cache aggressively; rerun freely.
 python3 mlflow_wrapped_stats.py --year 2026
 python3 mlflow_youtube_stats.py --year 2026
+python3 mlflow_pypi_stats.py --year 2026
 
 # 2. READ THE FACT SHEET. This is not optional -- see "Verify first" below.
 open out/wrapped-factsheet-2026.md   # written by step 3; or read the two halves now
@@ -99,10 +101,23 @@ anything renders. Specifically:
   advertised count differs from what the page returned, usually a private or
   deleted video. `MLflow A-Z Series` currently advertises 9 and resolves 8.
 - **View counts are "as of now"**, not end-of-year.
+- **Never sum the three PyPI packages.** The released `mlflow` declares
+  `mlflow-skinny` and `mlflow-tracing` as dependencies (see
+  `pyproject.release.toml` in `mlflow/mlflow`), so one `pip install mlflow`
+  writes a download row for all three. Adding them gives ~951M against a real
+  figure of 362M -- a 2.6x overcount. The puller emits no cross-package total and
+  the video shows only the `mlflow` package for exactly this reason.
+- **Downloads are file fetches, not people.** CI re-installs, Docker builds and
+  mirrors all count. It measures reach.
+- **2026 ended below its own peak.** The per-day install rate dropped 45.7% at
+  September and stayed there, so the annual total is up 57.8% while the year did
+  *not* end on momentum. All of PyPI dipped in the same period, so the cause is at
+  least partly ecosystem-wide. `trend_warning` in `pypi-2026.json` carries this so
+  nobody writes an "accelerating growth" line over a decline.
 
 ## Pacing
 
-13 scenes, 3,390 frames at 30fps. Durations live in one array in
+15 scenes, 3,900 frames at 30fps. Durations live in one array in
 `src/Wrapped.tsx` -- retime there and the composition length follows.
 
 They are cut close to the point each scene's animation lands, so the thing keeps
@@ -125,6 +140,20 @@ to ship a subtly wrong logo.
   watermark on every content scene.
 - The title's year uses a `#0194E2 -> #43C9ED` gradient, the same two tones as the
   logo's arcs.
+
+## Download data: where it comes from
+
+pypistats.org only retains ~180 days, so it cannot answer "all of 2026". The
+primary source is the **ClickHouse public PyPI dataset**, a mirror of BigQuery's
+`bigquery-public-data.pypi.file_downloads` with full history, queried as the
+public read-only `play` user -- a published demo account, not a credential, so
+there is nothing to configure and no token is read.
+
+pypistats is still used, as a cross-check over the window both sources cover. The
+run **fails** if they disagree by more than 5%. At the time of writing they sit
+1.0% apart (180.4M vs 178.6M), which is the expected gap: pypistats excludes
+mirror traffic and this dataset counts it, and for MLflow mirrors are well under
+0.1% of volume.
 
 ## Colour and chart decisions
 

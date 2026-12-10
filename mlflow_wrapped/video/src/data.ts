@@ -9,6 +9,7 @@
 import wrapped2026 from "../public/wrapped-2026.json";
 
 export type Named = { login: string; count: number };
+export type Ranked = { label: string; count: number };
 
 export type Programme = {
   label: string;
@@ -63,6 +64,20 @@ export type Wrapped = {
     busiest_month: string | null;
     programmes: Programme[];
     top_video: { title?: string; views?: number; url?: string };
+  };
+  downloads: {
+    package: string;
+    this_year: number;
+    prior_year: number;
+    yoy_growth_pct: number;
+    all_time: number;
+    first_seen_year: string;
+    by_month: Record<string, number>;
+    uv_share_pct: number;
+    installers: Ranked[];
+    /** Flagged so no one writes a "momentum" line over a year that stepped down. */
+    largest_monthly_drop_pct: number;
+    largest_monthly_drop_month: string | null;
   };
 };
 

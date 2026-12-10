@@ -7,7 +7,7 @@ Demo agents and notebooks for MLflow GenAI evaluation and Databricks governance.
 - `devconnect/restaurant_research_bot` — multi-turn restaurant research agent, evaluated with MLflow session-level judges
 - `unity_ai_gateway_governance/` — centralized guardrails for coding agents across three provider-specific governed model services
 - `agentbricks/fema-disaster` — Databricks Asset Bundle deploying a multi-agent FEMA disaster-response supervisor
-- `mlflow_wrapped/` — "Spotify Wrapped" year-in-review video for MLflow, rendered from pulled GitHub + YouTube stats (Python pullers + Remotion)
+- `mlflow_wrapped/` — "Spotify Wrapped" year-in-review video for MLflow, rendered from pulled GitHub + YouTube + PyPI stats (Python pullers + Remotion)
 
 ## Layout
 
@@ -41,17 +41,23 @@ mlflow_wrapped/                    # Year-in-review video. Self-contained: stdli
   stats/
     mlflow_wrapped_stats.py        # GitHub pull: PRs, authors, reviewers, releases, commit hours
     mlflow_youtube_stats.py        # YouTube pull: webinars, meetups, ambassadors, series, shorts
-    build_wrapped.py               # Merges both into video/public/wrapped-<year>.json
+    mlflow_pypi_stats.py           # PyPI pull: downloads, YoY, all-time, installer split
+    build_wrapped.py               # Merges all three into video/public/wrapped-<year>.json
     out/                           # Stats JSON + fact sheets, for human sign-off before render
-  video/                           # Remotion project, 1080x1920, 13 scenes
+  video/                           # Remotion project, 1080x1920, 15 scenes
     src/theme.ts                   # Validator-checked palette + mark specs
     src/Wrapped.tsx                # Running order; retime scenes here
 ```
 
 `mlflow_wrapped/` does not use `uv` — the pullers are stdlib-only and need just the
-`gh` CLI. The video half is npm/Node. See its own README for the workflow, and note
-that the fact sheet is meant to be read and signed off before anything renders:
-the video names individual contributors.
+`gh` CLI (the PyPI puller needs no auth at all). The video half is npm/Node. See its
+own README for the workflow, and note that the fact sheet is meant to be read and
+signed off before anything renders: the video names individual contributors.
+
+One trap worth knowing before touching the download numbers: the released `mlflow`
+package depends on `mlflow-skinny` and `mlflow-tracing`, so the three PyPI
+distributions must never be summed — one `pip install mlflow` writes a download row
+for all three, and adding them overcounts by ~2.6x.
 
 ## Running the demo
 

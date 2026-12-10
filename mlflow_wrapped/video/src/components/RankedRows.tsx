@@ -3,13 +3,13 @@ import { interpolate, useCurrentFrame } from "remotion";
 import { COLORS, MARKS, withCommas } from "../theme";
 
 /**
- * Horizontal ranked bars with a name per row.
+ * Horizontal ranked bars with a label per row -- people, installers, anything ranked.
  *
  * Every row is directly labelled, so colour carries no identity here -- one hue
  * for all bars is correct, and a legend would be meaningless.
  */
 export const RankedRows: React.FC<{
-  rows: { login: string; count: number }[];
+  rows: { label: string; count: number }[];
   unit?: string;
 }> = ({ rows, unit = "" }) => {
   const frame = useCurrentFrame();
@@ -24,7 +24,7 @@ export const RankedRows: React.FC<{
           easing: (t) => 1 - Math.pow(1 - t, 3),
         });
         return (
-          <div key={r.login}>
+          <div key={r.label}>
             <div
               style={{
                 display: "flex",
@@ -34,7 +34,7 @@ export const RankedRows: React.FC<{
                 opacity: grow,
               }}
             >
-              <span style={{ fontSize: 42, fontWeight: 600 }}>{r.login}</span>
+              <span style={{ fontSize: 42, fontWeight: 600 }}>{r.label}</span>
               <span
                 style={{
                   fontSize: 40,

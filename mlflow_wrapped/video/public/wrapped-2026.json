@@ -1,14 +1,15 @@
 {
   "meta": {
     "year": 2026,
-    "built_at": "2026-12-10T18:42:14+00:00",
+    "built_at": "2026-12-10T19:15:28+00:00",
     "github_window": {
       "from": "2026-01-01",
       "through": "2026-12-10"
     },
     "sources": [
       "GitHub REST + GraphQL API via the gh CLI",
-      "public YouTube channel and playlist pages, scraped without an API key"
+      "public YouTube channel and playlist pages, scraped without an API key",
+      "ClickHouse public PyPI dataset (mirror of BigQuery bigquery-public-data.pypi.file_downloads), queried as the public read-only `play` user"
     ],
     "verify_before_publishing": "Every number here is machine-pulled. Read out/wrapped-factsheet-2026.md and confirm the names and the framing before this renders to anything public."
   },
@@ -228,5 +229,52 @@
         "MLflow Tutorials"
       ]
     }
+  },
+  "downloads": {
+    "package": "mlflow",
+    "this_year": 362474814,
+    "prior_year": 229749282,
+    "yoy_growth_pct": 57.8,
+    "all_time": 1246383032,
+    "first_seen_year": "2018",
+    "by_month": {
+      "2026-01": 28264197,
+      "2026-02": 31673841,
+      "2026-03": 33356283,
+      "2026-04": 35755126,
+      "2026-05": 38203520,
+      "2026-06": 39255847,
+      "2026-07": 42725005,
+      "2026-08": 39677942,
+      "2026-09": 20849038,
+      "2026-10": 21323437,
+      "2026-11": 23858852,
+      "2026-12": 7531726
+    },
+    "uv_share_pct": 30.3,
+    "installers": [
+      {
+        "label": "pip",
+        "count": 246985472
+      },
+      {
+        "label": "uv",
+        "count": 107302012
+      },
+      {
+        "label": "poetry",
+        "count": 3946406
+      },
+      {
+        "label": "Bazel",
+        "count": 528231
+      },
+      {
+        "label": "Nexus",
+        "count": 487559
+      }
+    ],
+    "largest_monthly_drop_pct": 45.7,
+    "largest_monthly_drop_month": "2026-09"
   }
 }

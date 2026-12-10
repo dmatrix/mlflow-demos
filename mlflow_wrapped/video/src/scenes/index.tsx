@@ -19,6 +19,10 @@ const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
 const monthName = (key: string | null) =>
   key ? MONTH_NAMES[Number(key.slice(5)) - 1] ?? key : "";
 
+/** RankedRows takes a generic {label, count}; people arrive keyed by `login`. */
+const asRows = (people: { login: string; count: number }[]) =>
+  people.map((p) => ({ label: p.login, count: p.count }));
+
 /** 1. Title card -- the official lockup, and the year in the logo's two tones. */
 export const TitleScene: React.FC<P> = ({ data }) => {
   const frame = useCurrentFrame();
@@ -216,14 +220,14 @@ export const LinesScene: React.FC<P> = ({ data }) => {
 /** 7. Review is work. Name the people doing it. */
 export const ReviewersScene: React.FC<P> = ({ data }) => (
   <Scene eyebrow="Review is work" title="Most pull requests reviewed">
-    <RankedRows rows={data.people.top_reviewers} unit="PRs" />
+    <RankedRows rows={asRows(data.people.top_reviewers)} unit="PRs" />
   </Scene>
 );
 
 /** 8. Top authors. */
 export const AuthorsScene: React.FC<P> = ({ data }) => (
   <Scene eyebrow="Shoutouts" title="Most pull requests authored">
-    <RankedRows rows={data.people.top_authors} unit="PRs" />
+    <RankedRows rows={asRows(data.people.top_authors)} unit="PRs" />
   </Scene>
 );
 
@@ -286,6 +290,50 @@ export const FirstTimersScene: React.FC<P> = ({ data }) => (
     />
   </Scene>
 );
+
+/**
+ * 14. Downloads.
+ *
+ * Shows the `mlflow` package alone, on purpose. The other two first-party
+ * distributions (mlflow-skinny, mlflow-tracing) are dependencies of `mlflow`, so
+ * putting all three on screen invites a viewer to add them up and triple-count a
+ * single install. See stats/mlflow_pypi_stats.py.
+ */
+export const DownloadsScene: React.FC<P> = ({ data }) => {
+  const d = data.downloads;
+  return (
+    <Scene eyebrow="Reach" title="Downloads from PyPI">
+      <BigNumber
+        value={d.this_year}
+        label={`downloads of ${d.package}`}
+        sublabel={`up ${d.yoy_growth_pct}% on ${data.meta.year - 1}`}
+        size={168}
+      />
+      <div style={{ height: 64 }} />
+      <BigNumber
+        value={d.all_time}
+        label={`all time, since ${d.first_seen_year}`}
+        size={200}
+        delay={34}
+        compactValue
+      />
+    </Scene>
+  );
+};
+
+/** 15. How people install it -- the uv story. */
+export const InstallersScene: React.FC<P> = ({ data }) => {
+  const d = data.downloads;
+  return (
+    <Scene eyebrow="How you install it" title={`uv is ${d.uv_share_pct}% of installs`}>
+      <RankedRows rows={d.installers} />
+      <div style={{ marginTop: 44, fontSize: 30, color: COLORS.textMuted }}>
+        {d.package} downloads by installer, {data.meta.year}. The {d.uv_share_pct}%
+        above is uv's share of pip-and-uv installs only.
+      </div>
+    </Scene>
+  );
+};
 
 /** 13. Outro. */
 export const OutroScene: React.FC<P> = ({ data }) => {

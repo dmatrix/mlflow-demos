@@ -1,6 +1,6 @@
 import React from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { COLORS, withCommas } from "../theme";
+import { COLORS, compact as compactNum, withCommas } from "../theme";
 
 /**
  * Hero number that counts up.
@@ -18,6 +18,14 @@ export const BigNumber: React.FC<{
   size?: number;
   delay?: number;
   suffix?: string;
+  /**
+   * Render the counting value compacted (1.2B) instead of fully punctuated.
+   *
+   * Needed past ~10 digits: 1,246,383,032 at the default size runs off the
+   * right edge of a 1080px frame. Compacting keeps the count-up animation while
+   * fitting, and the exact figure stays in the fact sheet.
+   */
+  compactValue?: boolean;
 }> = ({
   value,
   label,
@@ -26,6 +34,7 @@ export const BigNumber: React.FC<{
   size = 230,
   delay = 0,
   suffix = "",
+  compactValue = false,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -55,7 +64,7 @@ export const BigNumber: React.FC<{
           fontVariantNumeric: "tabular-nums",
         }}
       >
-        {withCommas(shown)}
+        {compactValue ? compactNum(shown) : withCommas(shown)}
         {suffix}
       </div>
       <div

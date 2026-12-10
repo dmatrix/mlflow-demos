@@ -75,10 +75,18 @@ export const MARKS = {
 export const FONT_STACK =
   '"SF Pro Display", -apple-system, "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif';
 
-/** Auto-compact number formatting, per the stat-tile contract: 1,284 / 12.9K / 4.2M. */
+/**
+ * Auto-compact number formatting, per the stat-tile contract:
+ * 1,284 / 12.9K / 4.2M / 1.2B.
+ *
+ * The billions branch is not optional here -- MLflow's all-time PyPI total is
+ * past 1.2e9, and without it the number renders as the nonsense "1246.4M".
+ */
 export function compact(n: number): string {
   if (n === null || n === undefined || Number.isNaN(n)) return "--";
   const abs = Math.abs(n);
+  if (abs >= 1_000_000_000)
+    return `${(n / 1_000_000_000).toFixed(1).replace(/\.0$/, "")}B`;
   if (abs >= 1_000_000) return `${(n / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`;
   if (abs >= 10_000) return `${(n / 1_000).toFixed(1).replace(/\.0$/, "")}K`;
   return n.toLocaleString("en-US");
