@@ -1,0 +1,321 @@
+import React from "react";
+import { interpolate, useCurrentFrame } from "remotion";
+import { Scene } from "../components/Scene";
+import { BigNumber } from "../components/BigNumber";
+import { ColumnChart } from "../components/ColumnChart";
+import { HourHistogram } from "../components/HourHistogram";
+import { RankedRows } from "../components/RankedRows";
+import { TwoSeriesRows } from "../components/TwoSeriesRows";
+import { NameWall } from "../components/NameWall";
+import { COLORS, compact, withCommas } from "../theme";
+import type { Wrapped } from "../data";
+
+type P = { data: Wrapped };
+
+const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+const monthName = (key: string | null) =>
+  key ? MONTH_NAMES[Number(key.slice(5)) - 1] ?? key : "";
+
+/** 1. Title card. */
+export const TitleScene: React.FC<P> = ({ data }) => {
+  const frame = useCurrentFrame();
+  const scale = interpolate(frame, [0, 40], [0.86, 1], {
+    extrapolateRight: "clamp",
+    easing: (t) => 1 - Math.pow(1 - t, 3),
+  });
+  return (
+    <div
+      style={{
+        position: "absolute",
+        inset: 0,
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        alignItems: "center",
+        transform: `scale(${scale})`,
+      }}
+    >
+      <div
+        style={{
+          fontSize: 44,
+          letterSpacing: 10,
+          textTransform: "uppercase",
+          color: COLORS.brand,
+          fontWeight: 700,
+        }}
+      >
+        MLflow
+      </div>
+      <div style={{ fontSize: 158, fontWeight: 800, letterSpacing: -4, marginTop: 10 }}>
+        Wrapped
+      </div>
+      <div
+        style={{
+          fontSize: 230,
+          fontWeight: 800,
+          color: COLORS.brand,
+          letterSpacing: -8,
+          lineHeight: 1,
+        }}
+      >
+        {data.meta.year}
+      </div>
+      <div
+        style={{
+          fontSize: 38,
+          color: COLORS.textSecondary,
+          marginTop: 46,
+          textAlign: "center",
+          maxWidth: 820,
+          lineHeight: 1.4,
+        }}
+      >
+        A year of the open-source project, its contributors and its community
+      </div>
+    </div>
+  );
+};
+
+/** 2. The headline number. */
+export const HeadlineScene: React.FC<P> = ({ data }) => (
+  <Scene eyebrow="The headline" title="You shipped a lot.">
+    <BigNumber
+      value={data.code.merged_prs}
+      label="pull requests merged"
+      sublabel={`up ${data.code.yoy_growth_pct}% on ${
+        data.meta.year - 1
+      }'s ${withCommas(data.code.merged_prs_prior_year)}`}
+    />
+  </Scene>
+);
+
+/**
+ * 3. Month-by-month rhythm.
+ *
+ * Carries a caption when the pull window ends mid-month. Without it the final
+ * column reads as the quietest month of the year, when really it is a month that
+ * has not finished -- a chart that misstates its own data.
+ */
+export const MonthsScene: React.FC<P> = ({ data }) => {
+  const through = data.meta.github_window.through; // YYYY-MM-DD
+  const months = Object.keys(data.rhythm.prs_by_month);
+  const lastMonth = months[months.length - 1];
+  const lastDayOfThatMonth = new Date(
+    Number(through.slice(0, 4)),
+    Number(through.slice(5, 7)),
+    0,
+  ).getDate();
+  const isPartial =
+    lastMonth === through.slice(0, 7) &&
+    Number(through.slice(8, 10)) < lastDayOfThatMonth;
+
+  return (
+    <Scene
+      eyebrow="Month by month"
+      title={`${monthName(data.rhythm.busiest_month)} was the busiest`}
+    >
+      <ColumnChart
+        data={data.rhythm.prs_by_month}
+        highlightKey={data.rhythm.busiest_month}
+        formatLabel={monthName}
+      />
+      {isPartial ? (
+        <div style={{ marginTop: 26, fontSize: 28, color: COLORS.textMuted }}>
+          {monthName(lastMonth)} is partial — through {through}
+        </div>
+      ) : null}
+    </Scene>
+  );
+};
+
+/** 4. Who showed up. */
+export const PeopleScene: React.FC<P> = ({ data }) => (
+  <Scene eyebrow="Who showed up" title="Behind those PRs">
+    <BigNumber value={data.code.authors} label="people landed a PR" size={200} />
+    <div style={{ height: 76 }} />
+    <BigNumber
+      value={data.code.first_timers}
+      label="were doing it for the first time"
+      sublabel="the review queue is glad to have you"
+      size={200}
+      delay={30}
+    />
+  </Scene>
+);
+
+/** 5. Releases. */
+export const ReleasesScene: React.FC<P> = ({ data }) => (
+  <Scene eyebrow="Shipped" title="Stable releases">
+    <BigNumber value={data.code.releases} label="releases cut this year" size={230} />
+    <div
+      style={{
+        marginTop: 56,
+        fontSize: 44,
+        color: COLORS.textSecondary,
+        fontWeight: 600,
+      }}
+    >
+      {data.code.release_first}
+      <span style={{ color: COLORS.textMuted }}>  to  </span>
+      {data.code.release_last}
+    </div>
+  </Scene>
+);
+
+/** 6. Code volume -- including the part that got deleted. */
+export const LinesScene: React.FC<P> = ({ data }) => {
+  const frame = useCurrentFrame();
+  const o = interpolate(frame, [40, 70], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  return (
+    <Scene eyebrow="Lines of code" title="Written, and taken back out">
+      <div style={{ fontSize: 200, fontWeight: 800, color: COLORS.brand, letterSpacing: -6 }}>
+        +{compact(data.code.lines_added)}
+      </div>
+      <div style={{ fontSize: 44, color: COLORS.textSecondary, marginTop: 8 }}>
+        lines added
+      </div>
+      <div style={{ height: 70 }} />
+      <div
+        style={{
+          fontSize: 200,
+          fontWeight: 800,
+          color: COLORS.amber,
+          letterSpacing: -6,
+          opacity: o,
+        }}
+      >
+        -{compact(data.code.lines_removed)}
+      </div>
+      <div style={{ fontSize: 44, color: COLORS.textSecondary, marginTop: 8, opacity: o }}>
+        lines removed
+      </div>
+    </Scene>
+  );
+};
+
+/** 7. Review is work. Name the people doing it. */
+export const ReviewersScene: React.FC<P> = ({ data }) => (
+  <Scene eyebrow="Review is work" title="Most pull requests reviewed">
+    <RankedRows rows={data.people.top_reviewers} unit="PRs" />
+  </Scene>
+);
+
+/** 8. Top authors. */
+export const AuthorsScene: React.FC<P> = ({ data }) => (
+  <Scene eyebrow="Shoutouts" title="Most pull requests authored">
+    <RankedRows rows={data.people.top_authors} unit="PRs" />
+  </Scene>
+);
+
+/** 9. When the work actually happened. */
+export const ClockScene: React.FC<P> = ({ data }) => (
+  <Scene
+    eyebrow="Round the clock"
+    title="Commits by hour, in each author's own timezone"
+  >
+    <HourHistogram hours={data.rhythm.commits_by_local_hour} />
+    <div style={{ marginTop: 48, fontSize: 44, lineHeight: 1.4 }}>
+      <span style={{ color: COLORS.brand, fontWeight: 800 }}>
+        {withCommas(data.rhythm.midnight_commits)}
+      </span>
+      <span style={{ color: COLORS.textSecondary }}> commits landed in the midnight hour.</span>
+      <br />
+      <span style={{ color: COLORS.textSecondary }}>Another </span>
+      <span style={{ color: COLORS.brand, fontWeight: 800 }}>
+        {withCommas(data.rhythm.small_hours_commits - data.rhythm.midnight_commits)}
+      </span>
+      <span style={{ color: COLORS.textSecondary }}> before 5am.</span>
+    </div>
+  </Scene>
+);
+
+/** 10. The channel. */
+export const YouTubeScene: React.FC<P> = ({ data }) => (
+  <Scene eyebrow="On screen" title="MLflow on YouTube">
+    <BigNumber value={data.video.published} label="videos published" size={200} />
+    <div style={{ height: 64 }} />
+    <BigNumber
+      value={data.video.views}
+      label="views on them"
+      sublabel={`${withCommas(data.video.minutes)} minutes of MLflow, published this year`}
+      size={200}
+      delay={30}
+    />
+  </Scene>
+);
+
+/** 11. Community programmes -- meetups, ambassadors, webinars. */
+export const ProgrammesScene: React.FC<P> = ({ data }) => (
+  <Scene eyebrow="The community" title="Where the videos came from">
+    <TwoSeriesRows
+      rows={data.video.programmes}
+      yearLabel={String(data.meta.year)}
+    />
+  </Scene>
+);
+
+/** 12. First-time contributors, by name. */
+export const FirstTimersScene: React.FC<P> = ({ data }) => (
+  <Scene
+    eyebrow="Welcome"
+    title={`${withCommas(data.people.first_timer_total)} first-time contributors`}
+  >
+    <NameWall
+      names={data.people.first_timer_wall}
+      total={data.people.first_timer_total}
+    />
+  </Scene>
+);
+
+/** 13. Outro. */
+export const OutroScene: React.FC<P> = ({ data }) => {
+  const frame = useCurrentFrame();
+  const o = interpolate(frame, [20, 50], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  return (
+    <div
+      style={{
+        position: "absolute",
+        inset: 0,
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        alignItems: "center",
+        padding: "0 86px",
+        textAlign: "center",
+      }}
+    >
+      <div style={{ fontSize: 180, fontWeight: 800, color: COLORS.brand, letterSpacing: -6 }}>
+        {compact(data.code.stars)}
+      </div>
+      <div style={{ fontSize: 44, color: COLORS.textSecondary, marginTop: 12 }}>
+        stars on github.com/mlflow/mlflow
+      </div>
+      <div
+        style={{
+          fontSize: 62,
+          fontWeight: 700,
+          marginTop: 90,
+          opacity: o,
+          lineHeight: 1.3,
+        }}
+      >
+        Thank you to everyone who
+        <br />
+        wrote, reviewed, tested,
+        <br />
+        spoke and asked questions.
+      </div>
+      <div style={{ fontSize: 48, color: COLORS.brand, marginTop: 70, opacity: o, fontWeight: 700 }}>
+        See you in {data.meta.year + 1}.
+      </div>
+    </div>
+  );
+};

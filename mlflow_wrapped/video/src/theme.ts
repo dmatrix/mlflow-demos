@@ -1,0 +1,79 @@
+/**
+ * Palette and mark specs.
+ *
+ * Every colour here was run through the data-viz validator against the dark
+ * surface below rather than picked by eye. Two results worth keeping in mind
+ * before anyone "improves" these values:
+ *
+ *  1. MLflow's brand blue (#0194E2) and the generic chart blue #3987e5 sit
+ *     ΔE 3.8 apart under normal vision -- indistinguishable. Never put both on
+ *     screen as two different data series. Brand blue is THE blue here.
+ *  2. The bar ramp is a single hue with monotone lightness and ΔL >= 0.06 between
+ *     steps. A four-step version failed: #5598e7 and #3987e5 were ΔL 0.049 apart.
+ *
+ * Re-validate with the data-viz skill's validator if you change any of them:
+ *   node scripts/validate_palette.js "#0194E2,#c98500" --mode dark --surface "#0E1420"
+ */
+
+export const COLORS = {
+  surface: "#0E1420",
+  surfaceLift: "#141D2E", // card/panel one step off surface
+  grid: "#1C2636", // recessive hairline, one step off surface
+
+  /** Brand blue. Hero numbers and single-series bars. */
+  brand: "#0194E2",
+  /** Second series, only where two series share a chart. ΔE 29.8 from brand. */
+  amber: "#c98500",
+
+  textPrimary: "#F2F6FC",
+  textSecondary: "#A8B6C8",
+  textMuted: "#6B7C94",
+} as const;
+
+/**
+ * Sequential ramp for the 24-hour histogram, where colour carries magnitude.
+ *
+ * Ordered low -> high. Note this is INVERTED relative to a light-surface ramp:
+ * on a dark surface the step nearest the surface must mean "near zero", so low
+ * values are dark and high values are bright. Using light->dark here would make
+ * the quiet hours shout and the busy hours vanish.
+ */
+export const SEQ_LOW_TO_HIGH = ["#256abf", "#3987e5", "#86b6ef"] as const;
+
+export const WIDTH = 1080;
+export const HEIGHT = 1920;
+export const FPS = 30;
+
+/**
+ * Mark specs are defined in the data-viz skill in CSS pixels, for a chart read at
+ * arm's length in a browser. This video is 1080px wide but plays at roughly 390pt
+ * on a phone, so a literal 24px bar would render as a hairline. SCALE converts the
+ * spec's apparent thickness into this composition's pixels.
+ */
+export const SCALE = WIDTH / 390;
+
+export const MARKS = {
+  /** Spec caps bars at 24px; never fill the band, leave the remainder as air. */
+  barMaxThickness: Math.round(24 * SCALE), // 66
+  /** 4px rounded data-end, square at the baseline. */
+  barRadius: Math.round(4 * SCALE), // 11
+  /** 2px surface-coloured gap between adjacent bars -- the gap separates, not a stroke. */
+  surfaceGap: Math.round(2 * SCALE), // 6
+  gridHairline: Math.max(1, Math.round(1 * SCALE)), // 3
+} as const;
+
+export const FONT_STACK =
+  '"SF Pro Display", -apple-system, "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif';
+
+/** Auto-compact number formatting, per the stat-tile contract: 1,284 / 12.9K / 4.2M. */
+export function compact(n: number): string {
+  if (n === null || n === undefined || Number.isNaN(n)) return "--";
+  const abs = Math.abs(n);
+  if (abs >= 1_000_000) return `${(n / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`;
+  if (abs >= 10_000) return `${(n / 1_000).toFixed(1).replace(/\.0$/, "")}K`;
+  return n.toLocaleString("en-US");
+}
+
+export function withCommas(n: number): string {
+  return (n ?? 0).toLocaleString("en-US");
+}

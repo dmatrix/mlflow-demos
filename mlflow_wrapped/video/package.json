@@ -1,0 +1,22 @@
+{
+  "name": "mlflow-wrapped-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MLflow Wrapped -- a vertical year-in-review video rendered from pulled GitHub and YouTube stats",
+  "scripts": {
+    "dev": "remotion studio",
+    "render": "remotion render Wrapped out/mlflow-wrapped.mp4",
+    "still": "remotion still Wrapped out/cover.png --frame=90",
+    "upgrade": "remotion upgrade"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "typescript": "5.9.3"
+  }
+}

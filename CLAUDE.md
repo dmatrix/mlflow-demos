@@ -2,11 +2,12 @@
 
 ## Project overview
 
-Demo agents and notebooks for MLflow GenAI evaluation and Databricks governance. Three demos:
+Demo agents and notebooks for MLflow GenAI evaluation and Databricks governance. Four demos:
 
 - `devconnect/restaurant_research_bot` — multi-turn restaurant research agent, evaluated with MLflow session-level judges
 - `unity_ai_gateway_governance/` — centralized guardrails for coding agents across three provider-specific governed model services
 - `agentbricks/fema-disaster` — Databricks Asset Bundle deploying a multi-agent FEMA disaster-response supervisor
+- `mlflow_wrapped/` — "Spotify Wrapped" year-in-review video for MLflow, rendered from pulled GitHub + YouTube stats (Python pullers + Remotion)
 
 ## Layout
 
@@ -35,7 +36,22 @@ unity_ai_gateway_governance/
     ai_gateway_architecture.svg    # Architecture diagram (PNG rendered from it, checked in)
 
 agentbricks/fema-disaster/         # Asset Bundle: supervisor + Genie Space + Knowledge Assistant
+
+mlflow_wrapped/                    # Year-in-review video. Self-contained: stdlib Python + Node.
+  stats/
+    mlflow_wrapped_stats.py        # GitHub pull: PRs, authors, reviewers, releases, commit hours
+    mlflow_youtube_stats.py        # YouTube pull: webinars, meetups, ambassadors, series, shorts
+    build_wrapped.py               # Merges both into video/public/wrapped-<year>.json
+    out/                           # Stats JSON + fact sheets, for human sign-off before render
+  video/                           # Remotion project, 1080x1920, 13 scenes
+    src/theme.ts                   # Validator-checked palette + mark specs
+    src/Wrapped.tsx                # Running order; retime scenes here
 ```
+
+`mlflow_wrapped/` does not use `uv` — the pullers are stdlib-only and need just the
+`gh` CLI. The video half is npm/Node. See its own README for the workflow, and note
+that the fact sheet is meant to be read and signed off before anything renders:
+the video names individual contributors.
 
 ## Running the demo
 

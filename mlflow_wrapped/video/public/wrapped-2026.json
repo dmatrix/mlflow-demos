@@ -1,0 +1,232 @@
+{
+  "meta": {
+    "year": 2026,
+    "built_at": "2026-12-10T18:42:14+00:00",
+    "github_window": {
+      "from": "2026-01-01",
+      "through": "2026-12-10"
+    },
+    "sources": [
+      "GitHub REST + GraphQL API via the gh CLI",
+      "public YouTube channel and playlist pages, scraped without an API key"
+    ],
+    "verify_before_publishing": "Every number here is machine-pulled. Read out/wrapped-factsheet-2026.md and confirm the names and the framing before this renders to anything public."
+  },
+  "code": {
+    "merged_prs": 5226,
+    "merged_prs_prior_year": 3397,
+    "yoy_growth_pct": 54,
+    "authors": 395,
+    "first_timers": 351,
+    "releases": 19,
+    "release_first": "v3.8.2",
+    "release_last": "v3.18.1",
+    "release_backports": [
+      "v2.11.5"
+    ],
+    "lines_added": 2114019,
+    "lines_removed": 487524,
+    "stars": 29179,
+    "forks": 6730
+  },
+  "rhythm": {
+    "prs_by_month": {
+      "2026-01": 588,
+      "2026-02": 445,
+      "2026-03": 631,
+      "2026-04": 488,
+      "2026-05": 368,
+      "2026-06": 265,
+      "2026-07": 241,
+      "2026-08": 387,
+      "2026-09": 465,
+      "2026-10": 627,
+      "2026-11": 519,
+      "2026-12": 202
+    },
+    "busiest_month": "2026-03",
+    "commits_by_local_hour": {
+      "0": 176,
+      "1": 290,
+      "2": 260,
+      "3": 289,
+      "4": 254,
+      "5": 336,
+      "6": 335,
+      "7": 359,
+      "8": 347,
+      "9": 371,
+      "10": 313,
+      "11": 193,
+      "12": 214,
+      "13": 236,
+      "14": 235,
+      "15": 176,
+      "16": 121,
+      "17": 86,
+      "18": 87,
+      "19": 53,
+      "20": 78,
+      "21": 69,
+      "22": 59,
+      "23": 128
+    },
+    "peak_local_hour": 9,
+    "midnight_commits": 176,
+    "small_hours_commits": 1269
+  },
+  "people": {
+    "top_reviewers": [
+      {
+        "login": "harupy",
+        "count": 1447
+      },
+      {
+        "login": "B-Step62",
+        "count": 504
+      },
+      {
+        "login": "TomeHirata",
+        "count": 428
+      },
+      {
+        "login": "daniellok-db",
+        "count": 320
+      },
+      {
+        "login": "serena-ruan",
+        "count": 286
+      },
+      {
+        "login": "joshuawong-db",
+        "count": 183
+      }
+    ],
+    "top_authors": [
+      {
+        "login": "harupy",
+        "count": 605
+      },
+      {
+        "login": "B-Step62",
+        "count": 368
+      },
+      {
+        "login": "TomeHirata",
+        "count": 269
+      },
+      {
+        "login": "serena-ruan",
+        "count": 248
+      },
+      {
+        "login": "joshuawong-db",
+        "count": 217
+      },
+      {
+        "login": "kriscon-db",
+        "count": 211
+      }
+    ],
+    "first_timer_wall": [
+      "1fanwang",
+      "2sumtech",
+      "4binas",
+      "AayushShah-904",
+      "AbdulAliMamnun",
+      "Abhiii47",
+      "Aditya-kumar-yadav",
+      "AknA13",
+      "Aksh123100",
+      "Alwaysgaurav1",
+      "Amazinghorseli",
+      "Andrej730",
+      "Ankita7033",
+      "Anurag-M1",
+      "ArrayPD",
+      "AtelyPham",
+      "Avicennasis",
+      "Bhuvan-08",
+      "Blacksujit",
+      "BlueRaddish",
+      "CTWalk",
+      "CoralGarden52",
+      "CyberNativeAI",
+      "DaoDaoNoCode",
+      "David-Wu1119",
+      "Dedalo314",
+      "DrTuup",
+      "EPgg92",
+      "Farzah11",
+      "Genmin",
+      "Gkrumbach07",
+      "Haarris",
+      "HaokaiDing",
+      "Hasnaathussain",
+      "HumairAK",
+      "IgorShishkin12",
+      "Incheonkirin",
+      "Jannik-Hoffmann",
+      "JasonPan",
+      "JoeyTan21",
+      "JosueT1212",
+      "JuanFKurucz",
+      "KR-Ravindra",
+      "KUrushi",
+      "KarelZe",
+      "Karim-siala",
+      "KaushalVachhani",
+      "Koenkk"
+    ],
+    "first_timer_total": 351,
+    "new_maintainers": []
+  },
+  "video": {
+    "subscribers": "1.88K",
+    "published": 52,
+    "views": 286523,
+    "minutes": 992,
+    "busiest_month": "2026-02",
+    "programmes": [
+      {
+        "label": "Community meetups",
+        "year": 9,
+        "all_time": 18
+      },
+      {
+        "label": "Ambassador videos",
+        "year": 4,
+        "all_time": 19
+      },
+      {
+        "label": "Webinars",
+        "year": 3,
+        "all_time": 5
+      },
+      {
+        "label": "Tutorials & series",
+        "year": 24,
+        "all_time": 41
+      },
+      {
+        "label": "Shorts",
+        "year": 13,
+        "all_time": 24
+      },
+      {
+        "label": "Podcasts",
+        "year": 1,
+        "all_time": 4
+      }
+    ],
+    "top_video": {
+      "title": "MLflow Demo: Automatic Issue Detection for AI Agents",
+      "views": 245483,
+      "url": "https://www.youtube.com/watch?v=Fb5q8Eunw1U",
+      "upload_date": "2026-04-14",
+      "playlists": [
+        "MLflow Tutorials"
+      ]
+    }
+  }
+}
