@@ -1,6 +1,7 @@
 import React from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { COLORS } from "../theme";
+import { Logo } from "./Logo";
 
 /**
  * Scene frame: consistent padding, an eyebrow label, and a gentle fade/rise on
@@ -40,6 +41,9 @@ export const Scene: React.FC<{
         transform: `translateY(${rise}px)`,
       }}
     >
+      {/* Brand watermark. Absolute, so adding it cannot reflow a scene's content. */}
+      <Logo width={184} opacity={0.42} />
+      <div style={{ height: 54 }} />
       {eyebrow ? (
         <div
           style={{

@@ -7,6 +7,7 @@ import { HourHistogram } from "../components/HourHistogram";
 import { RankedRows } from "../components/RankedRows";
 import { TwoSeriesRows } from "../components/TwoSeriesRows";
 import { NameWall } from "../components/NameWall";
+import { Logo, LogoMark } from "../components/Logo";
 import { COLORS, compact, withCommas } from "../theme";
 import type { Wrapped } from "../data";
 
@@ -18,13 +19,26 @@ const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
 const monthName = (key: string | null) =>
   key ? MONTH_NAMES[Number(key.slice(5)) - 1] ?? key : "";
 
-/** 1. Title card. */
+/** 1. Title card -- the official lockup, and the year in the logo's two tones. */
 export const TitleScene: React.FC<P> = ({ data }) => {
   const frame = useCurrentFrame();
-  const scale = interpolate(frame, [0, 40], [0.86, 1], {
+  const scale = interpolate(frame, [0, 34], [0.88, 1], {
     extrapolateRight: "clamp",
     easing: (t) => 1 - Math.pow(1 - t, 3),
   });
+  const markSpin = interpolate(frame, [0, 46], [-28, 0], {
+    extrapolateRight: "clamp",
+    easing: (t) => 1 - Math.pow(1 - t, 3),
+  });
+  const lockup = interpolate(frame, [10, 34], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const sub = interpolate(frame, [40, 64], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
   return (
     <div
       style={{
@@ -37,27 +51,27 @@ export const TitleScene: React.FC<P> = ({ data }) => {
         transform: `scale(${scale})`,
       }}
     >
-      <div
-        style={{
-          fontSize: 44,
-          letterSpacing: 10,
-          textTransform: "uppercase",
-          color: COLORS.brand,
-          fontWeight: 700,
-        }}
-      >
-        MLflow
+      <div style={{ transform: `rotate(${markSpin}deg)` }}>
+        <LogoMark size={210} />
       </div>
-      <div style={{ fontSize: 158, fontWeight: 800, letterSpacing: -4, marginTop: 10 }}>
+      <div style={{ marginTop: 46, opacity: lockup }}>
+        <Logo width={470} />
+      </div>
+      <div style={{ fontSize: 142, fontWeight: 800, letterSpacing: -4, marginTop: 42 }}>
         Wrapped
       </div>
+      {/* Gradient runs #0194E2 -> #43C9ED, the same two tones as the logo arcs.
+          Decorative type, not a mark, which is the only place the cyan is allowed. */}
       <div
         style={{
-          fontSize: 230,
+          fontSize: 232,
           fontWeight: 800,
-          color: COLORS.brand,
           letterSpacing: -8,
           lineHeight: 1,
+          backgroundImage: `linear-gradient(100deg, ${COLORS.brand}, ${COLORS.brandLight})`,
+          WebkitBackgroundClip: "text",
+          backgroundClip: "text",
+          color: "transparent",
         }}
       >
         {data.meta.year}
@@ -66,10 +80,11 @@ export const TitleScene: React.FC<P> = ({ data }) => {
         style={{
           fontSize: 38,
           color: COLORS.textSecondary,
-          marginTop: 46,
+          marginTop: 40,
           textAlign: "center",
           maxWidth: 820,
           lineHeight: 1.4,
+          opacity: sub,
         }}
       >
         A year of the open-source project, its contributors and its community
@@ -292,7 +307,16 @@ export const OutroScene: React.FC<P> = ({ data }) => {
         textAlign: "center",
       }}
     >
-      <div style={{ fontSize: 180, fontWeight: 800, color: COLORS.brand, letterSpacing: -6 }}>
+      <Logo width={420} />
+      <div
+        style={{
+          fontSize: 180,
+          fontWeight: 800,
+          color: COLORS.brand,
+          letterSpacing: -6,
+          marginTop: 76,
+        }}
+      >
         {compact(data.code.stars)}
       </div>
       <div style={{ fontSize: 44, color: COLORS.textSecondary, marginTop: 12 }}>

@@ -24,13 +24,25 @@ export const Backdrop: React.FC<{ children: React.ReactNode }> = ({ children }) 
         position: "relative",
       }}
     >
+      {/* Two drifting glows in the logo's own two tones -- #0194E2 and #43C9ED.
+          Kept far below the 3:1 the marks hold against the surface, so the
+          background never competes with a value. */}
       <div
         style={{
           position: "absolute",
           inset: 0,
           background: `radial-gradient(900px 900px at ${540 + drift}px ${
             520 - drift
-          }px, rgba(1,148,226,0.16), transparent 70%)`,
+          }px, rgba(1,148,226,0.18), transparent 70%)`,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          background: `radial-gradient(640px 640px at ${720 - drift}px ${
+            1480 + drift
+          }px, rgba(67,201,237,0.10), transparent 72%)`,
         }}
       />
       <div style={{ position: "absolute", inset: 0 }}>{children}</div>

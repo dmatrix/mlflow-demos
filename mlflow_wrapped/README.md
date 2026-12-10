@@ -1,7 +1,7 @@
 # MLflow Wrapped
 
 A Spotify-Wrapped-style year-in-review video for MLflow, rendered from real
-GitHub and YouTube data. Vertical 1080x1920, ~2:55, built for the LinkedIn feed
+GitHub and YouTube data. Vertical 1080x1920, 1:53, built for the LinkedIn feed
 and YouTube Shorts.
 
 Modelled on the [Apache Spark Wrapped 2026][spark] post: one headline stat, a
@@ -30,6 +30,7 @@ mlflow_wrapped/
       components/             # Scene frame, hero number, charts, name wall
     public/
       wrapped-<year>.json     # the payload the video renders
+      brand/                  # official MLflow logo SVGs + provenance NOTICE
 ```
 
 ## Running it
@@ -99,6 +100,32 @@ anything renders. Specifically:
   deleted video. `MLflow A-Z Series` currently advertises 9 and resolves 8.
 - **View counts are "as of now"**, not end-of-year.
 
+## Pacing
+
+13 scenes, 3,390 frames at 30fps. Durations live in one array in
+`src/Wrapped.tsx` -- retime there and the composition length follows.
+
+They are cut close to the point each scene's animation lands, so the thing keeps
+moving in a feed. **Before tightening them further, check the stagger maths in the
+chart components.** The slowest inner animation is the 24-hour histogram's
+staggered grow, which finishes at frame 111; the shortest scene carrying an
+animation like that is 210 frames. A scene that cuts before its bars finish
+growing reads as broken, not as fast.
+
+## Branding
+
+`video/public/brand/` holds the official lockups copied verbatim from
+[`mlflow/mlflow/assets`](https://github.com/mlflow/mlflow/tree/master/assets),
+with a `NOTICE.md` recording where they came from. They are loaded as `<Img>`
+rather than retyped into JSX paths -- hand-transcribing path data is a silent way
+to ship a subtly wrong logo.
+
+- `logo-white.svg` is the one in use: white wordmark, two-tone mark, made for a
+  dark surface. It appears as the title lockup, the outro, and a 42%-opacity
+  watermark on every content scene.
+- The title's year uses a `#0194E2 -> #43C9ED` gradient, the same two tones as the
+  logo's arcs.
+
 ## Colour and chart decisions
 
 `video/src/theme.ts` carries the palette. It was validated with a script rather
@@ -107,6 +134,11 @@ than chosen by eye, and two of the results are worth not undoing:
 - MLflow's brand blue `#0194E2` and the common chart blue `#3987e5` are only
   ΔE 3.8 apart under normal vision. They cannot both be data series -- they read
   as the same colour. Brand blue is the only blue here.
+- **The logo's cyan `#43C9ED` is decorative only and never encodes data.** It is
+  tempting precisely because it passes the CVD check (ΔE 15.4 from brand blue),
+  but it sits at OKLCH L 0.779, outside the 0.48-0.67 band a mark needs on a dark
+  surface. As a series colour it outshouts every real value on screen. It is
+  allowed on the logo, the title type and the backdrop glow.
 - The bar ramp is one hue with monotone lightness and ΔL >= 0.06 between steps.
   A four-step version failed: two of its steps were ΔL 0.049 apart.
 - The 24-hour histogram's sequential ramp runs **dark to bright** as counts rise.

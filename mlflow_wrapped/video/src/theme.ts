@@ -20,8 +20,18 @@ export const COLORS = {
   surfaceLift: "#141D2E", // card/panel one step off surface
   grid: "#1C2636", // recessive hairline, one step off surface
 
-  /** Brand blue. Hero numbers and single-series bars. */
+  /** Brand blue, straight off the official logo. Hero numbers and single-series bars. */
   brand: "#0194E2",
+  /**
+   * The logo's cyan highlight. DECORATIVE ONLY -- never encodes data.
+   *
+   * It sits at OKLCH L 0.779, outside the 0.48-0.67 band a mark needs on a dark
+   * surface, so as a series colour it outshouts every real value on screen. The
+   * validator fails it on exactly that check while passing its CVD separation,
+   * which is why it is tempting and wrong. Use it for the logo, title type and
+   * the backdrop glow.
+   */
+  brandLight: "#43C9ED",
   /** Second series, only where two series share a chart. ΔE 29.8 from brand. */
   amber: "#c98500",
 
