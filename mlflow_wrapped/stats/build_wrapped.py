@@ -31,10 +31,10 @@ VIDEO_PUBLIC = HERE.parent / "video" / "public"
 # How many names each shoutout scene can show without turning into a wall of text.
 TOP_N_REVIEWERS = 6
 TOP_N_AUTHORS = 6
-# Sized so the wall fills the scene without the last row being clipped.
-# Raise it only after re-rendering the FirstTimers still and checking the
-# bottom edge -- chip widths vary with handle length.
-FIRST_TIMER_WALL = 48
+# Every first-time contributor is named. The scene scrolls the full list rather
+# than truncating it, so there is no "+ N more" and nobody is left off. None means
+# no cap; set an integer only if you deliberately want a truncated wall back.
+FIRST_TIMER_WALL: int | None = None
 
 
 # Installer names worth naming on screen. "unknown" is a real bucket in the data
@@ -153,7 +153,9 @@ def build(year: int) -> dict:
         "people": {
             "top_reviewers": p["top_reviewers"][:TOP_N_REVIEWERS],
             "top_authors": p["top_authors"][:TOP_N_AUTHORS],
-            "first_timer_wall": p["first_time_contributors"][:FIRST_TIMER_WALL],
+            "first_timer_wall": (p["first_time_contributors"][:FIRST_TIMER_WALL]
+                                if FIRST_TIMER_WALL else
+                                p["first_time_contributors"]),
             "first_timer_total": g["first_time_contributors"],
             "new_maintainers": p["new_maintainers"],
         },

@@ -6,7 +6,7 @@ import { ColumnChart } from "../components/ColumnChart";
 import { HourHistogram } from "../components/HourHistogram";
 import { RankedRows } from "../components/RankedRows";
 import { TwoSeriesRows } from "../components/TwoSeriesRows";
-import { NameWall } from "../components/NameWall";
+import { ScrollingNameWall } from "../components/ScrollingNameWall";
 import { Logo, LogoMark } from "../components/Logo";
 import { StarCount } from "../components/StarCount";
 import { COLORS, compact, withCommas } from "../theme";
@@ -20,9 +20,6 @@ const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
 const monthName = (key: string | null) =>
   key ? MONTH_NAMES[Number(key.slice(5)) - 1] ?? key : "";
 
-/** RankedRows takes a generic {label, count}; people arrive keyed by `login`. */
-const asRows = (people: { login: string; count: number }[]) =>
-  people.map((p) => ({ label: p.login, count: p.count }));
 
 /** 1. Title card -- the official lockup, and the year in the logo's two tones. */
 export const TitleScene: React.FC<P> = ({ data }) => {
@@ -218,20 +215,6 @@ export const LinesScene: React.FC<P> = ({ data }) => {
   );
 };
 
-/** 7. Review is work. Name the people doing it. */
-export const ReviewersScene: React.FC<P> = ({ data }) => (
-  <Scene eyebrow="Review is work" title="Most pull requests reviewed">
-    <RankedRows rows={asRows(data.people.top_reviewers)} unit="PRs" />
-  </Scene>
-);
-
-/** 8. Top authors. */
-export const AuthorsScene: React.FC<P> = ({ data }) => (
-  <Scene eyebrow="Shoutouts" title="Most pull requests authored">
-    <RankedRows rows={asRows(data.people.top_authors)} unit="PRs" />
-  </Scene>
-);
-
 /** 9. When the work actually happened. */
 export const ClockScene: React.FC<P> = ({ data }) => (
   <Scene
@@ -279,18 +262,31 @@ export const ProgrammesScene: React.FC<P> = ({ data }) => (
   </Scene>
 );
 
-/** 12. First-time contributors, by name. */
-export const FirstTimersScene: React.FC<P> = ({ data }) => (
-  <Scene
-    eyebrow="Welcome"
-    title={`${withCommas(data.people.first_timer_total)} first-time contributors`}
-  >
-    <NameWall
-      names={data.people.first_timer_wall}
-      total={data.people.first_timer_total}
-    />
-  </Scene>
-);
+/**
+ * 12. First-time contributors -- all of them, by name.
+ *
+ * Scrolls rather than truncating, so no one is reduced to a "+ N more" count.
+ */
+export const FirstTimersScene: React.FC<P> = ({ data }) => {
+  const frame = useCurrentFrame();
+  const thanks = interpolate(frame, [26, 56], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  return (
+    <Scene
+      eyebrow="Welcome"
+      title={`${withCommas(data.people.first_timer_total)} first-time contributors`}
+    >
+      <div style={{ fontSize: 36, color: COLORS.textPrimary, lineHeight: 1.4,
+                    marginTop: -22, marginBottom: 34, opacity: thanks }}>
+        We want to thank all these first-time contributors for their valuable
+        contributions and efforts!
+      </div>
+      <ScrollingNameWall names={data.people.first_timer_wall} />
+    </Scene>
+  );
+};
 
 /**
  * 14. Downloads.

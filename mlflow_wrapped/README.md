@@ -1,7 +1,7 @@
 # MLflow Wrapped
 
 A Spotify-Wrapped-style year-in-review video for MLflow, rendered from real
-GitHub, YouTube and PyPI data. Vertical 1080x1920, 2:10, built for the LinkedIn
+GitHub, YouTube and PyPI data. Vertical 1080x1920, 1:55, built for the LinkedIn
 feed and YouTube Shorts.
 
 Modelled on the [Apache Spark Wrapped 2026][spark] post: one headline stat, a
@@ -25,9 +25,9 @@ mlflow_wrapped/
     src/
       theme.ts                # validated palette + mark specs
       data.ts                 # the payload's TypeScript contract
-      Wrapped.tsx             # the running order (15 scenes, retime here)
+      Wrapped.tsx             # the running order (13 scenes, retime here)
       Root.tsx                # composition registration
-      scenes/index.tsx        # the 15 scenes, one component each
+      scenes/index.tsx        # the 13 scenes, one component each
       components/             # Scene frame, hero number, charts, name wall
     public/
       wrapped-<year>.json     # the payload the video renders
@@ -84,11 +84,14 @@ Every number in the video is machine-pulled, and the pullers are not infallible.
 `stats/out/wrapped-factsheet-<year>.md` exists so a human signs off before
 anything renders. Specifically:
 
-- **Names.** The video calls out individual contributors. Check the spelling, and
-  check they are people rather than app accounts. The GitHub puller filters bots
-  by GraphQL `__typename` plus a backup denylist, because `mlflow/mlflow` has
-  review apps (`mlflow-review`, `nailaopus`) whose logins carry no `[bot]` suffix
-  and which 404 on `/users/<login>`. A new one will not be caught automatically.
+- **Names.** The video names all 351 first-time contributors, scrolling. Check
+  they are people rather than app accounts. The GitHub puller filters bots by
+  GraphQL `__typename` plus a backup denylist, because `mlflow/mlflow` has review
+  apps (`mlflow-review`, `nailaopus`) whose logins carry no `[bot]` suffix and
+  which 404 on `/users/<login>`. A new one will not be caught automatically.
+  The top-author and top-reviewer shoutout scenes were removed, so the
+  first-timer list is now the only place individuals appear on screen. The fact
+  sheet still reports the shoutout rankings if you want them for a written post.
 - **`new_maintainers` is empty on purpose.** Who joined the maintainer group is
   not derivable from the public API. Fill it in by hand from the MLflow
   maintainers list if you want that beat.
@@ -115,9 +118,27 @@ anything renders. Specifically:
   least partly ecosystem-wide. `trend_warning` in `pypi-2026.json` carries this so
   nobody writes an "accelerating growth" line over a decline.
 
+## The first-timers scene
+
+All 351 names appear, scrolled, with no "+ N more". That is why the scene runs
+420 frames rather than 270 -- the scroll has to carry the full list past the
+viewport at a readable pace.
+
+Two things in `ScrollingNameWall.tsx` are load-bearing:
+
+- The layout is a **fixed grid**, not wrapping flex, so the scroll distance can be
+  computed from `ceil(names / 4) * ROW_PITCH` rather than measured from the DOM.
+  No layout read, no race, identical output every render.
+- The scroll travels `contentHeight - viewportHeight + FADE_H`. Stopping at the
+  viewport edge left the last three handles sitting inside the bottom mask
+  gradient, dimmed -- which defeats the point of naming everyone.
+
+Font size is derived from the longest handle (21 characters in the 2026 list) so
+nothing clips. If a future year brings a longer handle, the size adapts.
+
 ## Pacing
 
-15 scenes, 3,900 frames at 30fps. Durations live in one array in
+13 scenes, 3,450 frames at 30fps. Durations live in one array in
 `src/Wrapped.tsx` -- retime there and the composition length follows.
 
 They are cut close to the point each scene's animation lands, so the thing keeps

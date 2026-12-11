@@ -3,7 +3,6 @@ import { Series } from "remotion";
 import { Backdrop } from "./components/Backdrop";
 import type { Wrapped as WrappedData } from "./data";
 import {
-  AuthorsScene,
   ClockScene,
   DownloadsScene,
   FirstTimersScene,
@@ -15,7 +14,6 @@ import {
   PeopleScene,
   ProgrammesScene,
   ReleasesScene,
-  ReviewersScene,
   TitleScene,
   YouTubeScene,
 } from "./scenes";
@@ -45,12 +43,12 @@ export const SCENES: {
   { name: "Lines", durationInFrames: 210, component: LinesScene },
   { name: "Downloads", durationInFrames: 270, component: DownloadsScene },
   { name: "Installers", durationInFrames: 240, component: InstallersScene },
-  { name: "Reviewers", durationInFrames: 300, component: ReviewersScene },
-  { name: "Authors", durationInFrames: 300, component: AuthorsScene },
   { name: "Clock", durationInFrames: 300, component: ClockScene },
   { name: "YouTube", durationInFrames: 270, component: YouTubeScene },
   { name: "Programmes", durationInFrames: 330, component: ProgrammesScene },
-  { name: "FirstTimers", durationInFrames: 270, component: FirstTimersScene },
+  // 420 frames, not 270: the scroll has to carry 351 names past the viewport
+  // at a readable speed. See ScrollingNameWall.
+  { name: "FirstTimers", durationInFrames: 420, component: FirstTimersScene },
   { name: "Outro", durationInFrames: 240, component: OutroScene },
 ];
 
