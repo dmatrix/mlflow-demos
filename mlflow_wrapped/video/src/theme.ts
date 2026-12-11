@@ -35,6 +35,19 @@ export const COLORS = {
   /** Second series, only where two series share a chart. ΔE 29.8 from brand. */
   amber: "#c98500",
 
+  /**
+   * Status "good". RESERVED -- only a positive delta where up is good, never a
+   * series colour. The data-viz status palette fixes it at #0ca30c in dark mode.
+   *
+   * It MUST ship with an icon and a label, never colour alone: against brand blue
+   * it is a comfortable ΔE 28.1 under normal vision but only ΔE 5.7 under
+   * tritanopia, below the floor. The up arrow and the "%" are what carry it.
+   *
+   * Amber would be the wrong choice for a positive delta -- it is the caution
+   * hue, and this video already uses it for lines *removed*.
+   */
+  statusGood: "#0ca30c",
+
   textPrimary: "#F2F6FC",
   textSecondary: "#A8B6C8",
   textMuted: "#6B7C94",

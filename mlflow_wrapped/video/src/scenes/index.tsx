@@ -2,6 +2,7 @@ import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
 import { Scene } from "../components/Scene";
 import { BigNumber } from "../components/BigNumber";
+import { DeltaChip } from "../components/DeltaChip";
 import { ColumnChart } from "../components/ColumnChart";
 import { HourHistogram } from "../components/HourHistogram";
 import { RankedRows } from "../components/RankedRows";
@@ -95,16 +96,27 @@ export const TitleScene: React.FC<P> = ({ data }) => {
   );
 };
 
-/** 2. The headline number. */
+/**
+ * 2. The headline number, with the year-over-year delta promoted.
+ *
+ * The growth figure used to live inside BigNumber's muted 36px sublabel, which
+ * made the strongest number on the slide the least visible thing on it. It is now
+ * its own badge, landing after the main count settles, with the prior-year
+ * comparison left muted underneath so the eye goes to the delta rather than to
+ * the arithmetic behind it.
+ */
 export const HeadlineScene: React.FC<P> = ({ data }) => (
   <Scene eyebrow="The headline" title="You shipped a lot.">
-    <BigNumber
-      value={data.code.merged_prs}
-      label="pull requests merged"
-      sublabel={`up ${data.code.yoy_growth_pct}% on ${
-        data.meta.year - 1
-      }'s ${withCommas(data.code.merged_prs_prior_year)}`}
-    />
+    <BigNumber value={data.code.merged_prs} label="pull requests merged" />
+    <div style={{ height: 40 }} />
+    {/* Wrapper so the chip hugs its content. As a direct child of the Scene's
+        flex column it stretched full width and read as a progress bar. */}
+    <div style={{ display: "flex" }}>
+      <DeltaChip value={data.code.yoy_growth_pct} delay={58} />
+    </div>
+    <div style={{ fontSize: 36, color: COLORS.textSecondary, marginTop: 22 }}>
+      on {data.meta.year - 1}&apos;s {withCommas(data.code.merged_prs_prior_year)}
+    </div>
   </Scene>
 );
 

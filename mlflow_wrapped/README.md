@@ -189,6 +189,29 @@ run **fails** if they disagree by more than 5%. At the time of writing they sit
 mirror traffic and this dataset counts it, and for MLflow mirrors are well under
 0.1% of volume.
 
+## The year-over-year delta
+
+The headline's growth figure is a badge, not a sublabel: `▲ 54%` in status-good
+green, counting up after the main number settles, with the prior-year comparison
+left muted underneath. It used to sit inside `BigNumber`'s 36px muted sublabel,
+which made the strongest number on the slide the least visible thing on it.
+
+Three constraints are baked into `DeltaChip.tsx`:
+
+- **Green is the status colour, not a palette choice.** The stat-tile contract
+  sets a delta's colour by direction x whether up is good, which fixes it at
+  `#0ca30c` in dark mode. It is reserved: never reuse it as a series colour.
+- **The arrow and the `%` are required.** Against brand blue the green is a
+  comfortable ΔE 28.1 under normal vision but only **ΔE 5.7 under tritanopia**,
+  below the floor. Shape and label are what carry the meaning there. Do not drop
+  them to tidy the layout. The triangle is inline SVG rather than a `▲` glyph so
+  it renders the same whatever font the host resolves.
+- **Amber would be wrong.** It is the caution hue, and this video already uses it
+  for lines *removed*. A positive growth stat in amber reads as a warning.
+
+The chip also sits inside a `display: flex` wrapper. As a direct child of the
+scene's flex column it stretched full width and read as a progress bar.
+
 ## Colour and chart decisions
 
 `video/src/theme.ts` carries the palette. It was validated with a script rather
