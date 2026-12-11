@@ -34,7 +34,13 @@ export const DeltaChip: React.FC<{
     extrapolateRight: "clamp",
     easing: (t) => 1 - Math.pow(1 - t, 3),
   });
-  const shown = Math.round(value * progress);
+
+  // Keep the source's precision. Rounding to an integer turned the downloads
+  // delta of 57.8% into "58%" -- a small change, but it restates a published
+  // figure, and the pullers deliberately carry one decimal where the input has
+  // one (GitHub's YoY is a whole number, PyPI's is not).
+  const decimals = Number.isInteger(value) ? 0 : 1;
+  const shown = (value * progress).toFixed(decimals);
 
   const arrow = fontSize * 0.52;
 

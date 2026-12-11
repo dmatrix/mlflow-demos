@@ -315,15 +315,26 @@ export const DownloadsScene: React.FC<P> = ({ data }) => {
       <BigNumber
         value={d.this_year}
         label={`downloads of ${d.package}`}
-        sublabel={`up ${d.yoy_growth_pct}% on ${data.meta.year - 1}`}
         size={168}
       />
-      <div style={{ height: 64 }} />
+      <div style={{ height: 30 }} />
+      {/* Chip at 72px, against the headline scene's 92px. Same treatment, lower
+          in the hierarchy -- the headline is the hero number, this is a second
+          beat, and matching sizes would flatten that. */}
+      <div style={{ display: "flex" }}>
+        <DeltaChip value={d.yoy_growth_pct} delay={54} fontSize={72} />
+      </div>
+      <div style={{ fontSize: 34, color: COLORS.textSecondary, marginTop: 18 }}>
+        on {data.meta.year - 1}
+      </div>
+      <div style={{ height: 52 }} />
+      {/* Delayed to 96 so the cascade is: count, delta, all-time. At the old 34
+          the all-time figure was counting while the delta was still arriving. */}
       <BigNumber
         value={d.all_time}
         label={`all time, since ${d.first_seen_year}`}
-        size={200}
-        delay={34}
+        size={180}
+        delay={96}
         compactValue
       />
     </Scene>

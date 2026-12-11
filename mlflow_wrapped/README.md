@@ -191,10 +191,15 @@ mirror traffic and this dataset counts it, and for MLflow mirrors are well under
 
 ## The year-over-year delta
 
-The headline's growth figure is a badge, not a sublabel: `▲ 54%` in status-good
-green, counting up after the main number settles, with the prior-year comparison
-left muted underneath. It used to sit inside `BigNumber`'s 36px muted sublabel,
-which made the strongest number on the slide the least visible thing on it.
+Growth figures are badges, not sublabels: `▲ 54%` on the headline and `▲ 57.8%`
+on downloads, in status-good green, counting up after the main number settles,
+with the prior-year comparison left muted underneath. They used to sit inside
+`BigNumber`'s 36px muted sublabel, which made the strongest number on each slide
+the least visible thing on it.
+
+The headline chip is 92px and the downloads chip 72px. That gap is deliberate --
+same treatment, different rank. Matching them would flatten the hierarchy
+between the hero number and a second beat.
 
 Three constraints are baked into `DeltaChip.tsx`:
 
@@ -209,8 +214,18 @@ Three constraints are baked into `DeltaChip.tsx`:
 - **Amber would be wrong.** It is the caution hue, and this video already uses it
   for lines *removed*. A positive growth stat in amber reads as a warning.
 
-The chip also sits inside a `display: flex` wrapper. As a direct child of the
-scene's flex column it stretched full width and read as a progress bar.
+Two further details:
+
+- **The chip keeps the source's precision.** It formats to one decimal when the
+  input has one and to an integer when it does not, because GitHub's YoY is a
+  whole number (54) while PyPI's is not (57.8). A single `Math.round` turned the
+  downloads delta into "58%" -- small, but it restates a published figure.
+- **The chip sits inside a `display: flex` wrapper.** As a direct child of the
+  scene's flex column it stretched full width and read as a progress bar.
+
+On the downloads scene the all-time figure is delayed to frame 96 so the cascade
+is count, then delta, then all-time. At its earlier 34 it was counting while the
+delta was still arriving.
 
 ## Colour and chart decisions
 
