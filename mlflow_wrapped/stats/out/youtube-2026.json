@@ -1,0 +1,536 @@
+{
+  "meta": {
+    "channel": "https://www.youtube.com/@mlflowoss",
+    "year": 2026,
+    "generated_at": "2026-12-10T21:47:07+00:00",
+    "source": "public YouTube channel and playlist pages, scraped without an API key",
+    "caveats": [
+      "View counts are as of the generated_at timestamp, not end-of-year.",
+      "A video counted under a programme is a video in that playlist; a video in two playlists counts in both, so programme totals overlap and must not be summed.",
+      "Only the first page of each playlist and channel tab is read (100 items). Watch the MISMATCH flags in the run log.",
+      "Scraped from undocumented markup. Re-verify before publishing."
+    ]
+  },
+  "channel": {
+    "subscribers_label": "1.88K",
+    "playlists": [
+      {
+        "playlist_id": "PLaoPu6xpLk9F19v5nfaESAllRkx45JXhn",
+        "title": "8-Part Video Series on Invoice Extraction Using GPT-5 and MLflow",
+        "advertised_video_count": 11,
+        "programme": "tutorials_and_series",
+        "resolved_video_count": 11
+      },
+      {
+        "playlist_id": "PLaoPu6xpLk9HA80S6fdSooldAc9ME1kqc",
+        "title": "Conferences & Events",
+        "advertised_video_count": 10,
+        "programme": "conferences",
+        "resolved_video_count": 10
+      },
+      {
+        "playlist_id": "PLaoPu6xpLk9HEcsfrlY30zzVZMg_y7Mtg",
+        "title": "Data+AI Summit",
+        "advertised_video_count": 8,
+        "programme": "conferences",
+        "resolved_video_count": 8
+      },
+      {
+        "playlist_id": "PLaoPu6xpLk9HptoHJ6P1ZvoMbuvynogbG",
+        "title": "Getting Started with MLflow",
+        "advertised_video_count": 3,
+        "programme": "tutorials_and_series",
+        "resolved_video_count": 3
+      },
+      {
+        "playlist_id": "PLM8Yp1MEYXsE",
+        "title": "MLflow A-Z Series",
+        "advertised_video_count": 9,
+        "programme": "tutorials_and_series",
+        "resolved_video_count": 8
+      },
+      {
+        "playlist_id": "PLaoPu6xpLk9ENOHAbxZs45UQMwdcig1Ct",
+        "title": "MLflow Ambassadors",
+        "advertised_video_count": 19,
+        "programme": "ambassadors",
+        "resolved_video_count": 19
+      },
+      {
+        "playlist_id": "PLaoPu6xpLk9GRxgA9ssgKvJ0Z_jT_VOK3",
+        "title": "MLflow Community Meetups",
+        "advertised_video_count": 18,
+        "programme": "meetups",
+        "resolved_video_count": 18
+      },
+      {
+        "playlist_id": "PLaoPu6xpLk9E4JUj7zbpAMHcH_3LVkRuV",
+        "title": "MLflow Tutorials",
+        "advertised_video_count": 9,
+        "programme": "tutorials_and_series",
+        "resolved_video_count": 9
+      },
+      {
+        "playlist_id": "PLaoPu6xpLk9HgLD4adPY7z6j-0plkJwu0",
+        "title": "MLflow Webinars",
+        "advertised_video_count": 5,
+        "programme": "webinars",
+        "resolved_video_count": 5
+      },
+      {
+        "playlist_id": "PLaoPu6xpLk9GcoEL8bEAdV76mNVwlA7-k",
+        "title": "Podcasts",
+        "advertised_video_count": 4,
+        "programme": "podcasts",
+        "resolved_video_count": 4
+      },
+      {
+        "playlist_id": "PLaoPu6xpLk9EI99TuOjSgy-UuDWowJ_mR",
+        "title": "Series: Mastering GenAI Development with MLflow",
+        "advertised_video_count": 10,
+        "programme": "tutorials_and_series",
+        "resolved_video_count": 10
+      },
+      {
+        "playlist_id": "PLaoPu6xpLk9EYXtaJabPUCopFEFgxeoTF",
+        "title": "Shorts",
+        "advertised_video_count": 24,
+        "programme": "shorts",
+        "resolved_video_count": 24
+      }
+    ],
+    "videos_known_total": 113
+  },
+  "headline": {
+    "videos_published": 52,
+    "total_views_of_this_years_videos": 286523,
+    "total_minutes_published": 992,
+    "ambassador_videos": 4,
+    "ambassador_videos_all_time": 19,
+    "webinars": 3,
+    "webinars_all_time": 5,
+    "community_meetups": 9,
+    "community_meetups_all_time": 18
+  },
+  "by_programme": {
+    "ambassadors": {
+      "videos_this_year": 4,
+      "views_this_year": 4603,
+      "minutes_this_year": 72,
+      "videos_all_time": 19,
+      "views_all_time": 11708,
+      "titles": [
+        "Getting Started with MLflow: MLflow Dataset Tracking",
+        "Managing Experiments, LLMs, and Model Serving with MLflow",
+        "Part 1: Evaluate a RAG Agent End-to-End with MLflow | Traces, Ground Truth & Multi-Framework Scorers",
+        "Part 2: Align a Custom LLM Judge with SME Feedback using MLflow | MemAlign & the Alignment Lifecycle"
+      ],
+      "titles_all_time": [
+        "#8 Create Your Own Invoice Extractor |  Creating a Web Interface",
+        "#9 Create Your Own Invoice Extractor |  Recap & Conclusions",
+        "This Month in MLflow \u2013 March 2025",
+        "MLflow Prompt Registry \u2013 A Feature I Actually Use",
+        "This Month in MLflow \u2013 April 2025",
+        "#1 Introduction  to invoice extraction using OpenAI GPT5 and MLflow 3",
+        "#2 Setting Up MLflow and OpenAI",
+        "#3 Prompt Engineering & MLflow Prompt Management",
+        "#4 Preparing Data for Inference",
+        "#5 Evaluating Invoice Extraction using MLflow",
+        "#6 MLflow Tracing: Track Your LLM Calls",
+        "#7 Logging model level metrics",
+        "#8 Choosing the Best GPT-5 Model Using MLflow Metrics",
+        "Getting Started with Mlflow: Prompt Optimization",
+        "Getting Started with Mlflow: Logging GenAI Models as Code",
+        "Getting Started with MLflow: MLflow Dataset Tracking",
+        "Managing Experiments, LLMs, and Model Serving with MLflow",
+        "Part 1: Evaluate a RAG Agent End-to-End with MLflow | Traces, Ground Truth & Multi-Framework Scorers",
+        "Part 2: Align a Custom LLM Judge with SME Feedback using MLflow | MemAlign & the Alignment Lifecycle"
+      ]
+    },
+    "webinars": {
+      "videos_this_year": 3,
+      "views_this_year": 663,
+      "minutes_this_year": 93,
+      "videos_all_time": 5,
+      "views_all_time": 2008,
+      "titles": [
+        "Managing Experiments, LLMs, and Model Serving with MLflow",
+        "What\u2019s New in MLflow: November 2026 Roundup",
+        "How to Continuously Improve Agent Skills and Share With Your Team?"
+      ],
+      "titles_all_time": [
+        "Unlock the Power of Your Data and LLMs with LlamaIndex \ud83e\udd99and MLflow",
+        "MLflow 3.7 Release: Key Features & Multi-turn Conversation Evaluation Demo",
+        "Managing Experiments, LLMs, and Model Serving with MLflow",
+        "What\u2019s New in MLflow: November 2026 Roundup",
+        "How to Continuously Improve Agent Skills and Share With Your Team?"
+      ]
+    },
+    "meetups": {
+      "videos_this_year": 9,
+      "views_this_year": 4024,
+      "minutes_this_year": 387,
+      "videos_all_time": 18,
+      "views_all_time": 6036,
+      "titles": [
+        "Deep Dive into MLflow 3.9 Features for Agent Observability and Quality",
+        "Deep Dive into MLflow 3.10 Features for Agent Observability and Quality",
+        "Deep Dive into MLflow 3.11 Features for AI Observability and Quality",
+        "Stop Debugging AI Traces Manually \ud83d\uded1",
+        "New in MLflow 3.11: Unified AI Budget Controls \ud83d\udcb0",
+        "Deep Dive into MLflow 3.12 Features for AI Observability and Quality",
+        "What\u2019s New in MLflow: July 2026 Roundup",
+        "What\u2019s New in MLflow: November 2026 Roundup",
+        "How to Continuously Improve Agent Skills and Share With Your Team?"
+      ],
+      "titles_all_time": [
+        "MLflow Community Meetup | MLflow Tracing + Unity Catalog AI",
+        "MLflow Community Meetup | March 6",
+        "MLflow Community Meetup | April 23, 2025",
+        "MLflow Community Meetup | May 21, 2025",
+        "MLflow Community Meetup: MLflow Tracing, Typescript SDK Preview, & Amazon Sagemaker MLflow",
+        "July MLflow Community Meetup | MLflow 3.2 & Managed MLflow",
+        "August MLflow Community Meetup | Webhooks & Managed MLflow Features Ported to OSS",
+        "October MLflow Community Meetup | Trace\u2011Aware Judges + Versioned Eval Datasets",
+        "MLflow Community Meetup | November 12, 2025",
+        "Deep Dive into MLflow 3.9 Features for Agent Observability and Quality",
+        "Deep Dive into MLflow 3.10 Features for Agent Observability and Quality",
+        "Deep Dive into MLflow 3.11 Features for AI Observability and Quality",
+        "Stop Debugging AI Traces Manually \ud83d\uded1",
+        "New in MLflow 3.11: Unified AI Budget Controls \ud83d\udcb0",
+        "Deep Dive into MLflow 3.12 Features for AI Observability and Quality",
+        "What\u2019s New in MLflow: July 2026 Roundup",
+        "What\u2019s New in MLflow: November 2026 Roundup",
+        "How to Continuously Improve Agent Skills and Share With Your Team?"
+      ]
+    },
+    "podcasts": {
+      "videos_this_year": 1,
+      "views_this_year": 352,
+      "minutes_this_year": 58,
+      "videos_all_time": 4,
+      "views_all_time": 5263,
+      "titles": [
+        "MLflow Leading Open Source"
+      ],
+      "titles_all_time": [
+        "Making MLFlow // Lead MLFlow Maintainer Corey Zumar // MLOps Coffee Sessions #103",
+        "MLflow Pipelines: Opinionated ML Pipelines in MLflow // Xiangrui Meng // Coffee Sessions #112",
+        "How to Test GenAI Agents in Production: MLflow Tracing & Evaluation Deep Dive",
+        "MLflow Leading Open Source"
+      ]
+    },
+    "conferences": {
+      "videos_this_year": 2,
+      "views_this_year": 1301,
+      "minutes_this_year": 74,
+      "videos_all_time": 17,
+      "views_all_time": 58940,
+      "titles": [
+        "\u200bBuilding Trustworthy, High-Quality AI Agents with MLflow",
+        "\u200bBuilding Trustworthy, High-Quality AI Agents with MLflow | Agentic + AI Observability Seattle"
+      ],
+      "titles_all_time": [
+        "MLflow Announcement | Keynote Data + AI Summit NA 2021",
+        "Data + AI Summit 2022 - MLflow Pipelines: Accelerating MLOps from Development to Production",
+        "Mary Grace Moesta - MLOps Deployment Patterns with Delta Lake and MLflow | PyData Seattle 2023",
+        "Advancements in Open Source LLM Tooling, Including MLflow",
+        "Latest Advancements in MLflow",
+        "Los desaf\u00edos ocultos de la GenAI - Melina Solovey | Tech4Impact 2025",
+        "Creating LLM judges to Measure Domain-Specific Agent Quality",
+        "Measure What Matters: Quality-Focused Monitoring for Production AI Agents",
+        "MLflow 3.0: AI and MLOps on Databricks",
+        "Petrobras MLOps Transformation With MLflow and Databricks",
+        "MLflow 3.0: The Future of AI Agents",
+        "Evaluation-Driven Development with MLflow 3.0",
+        "Big updates to mlflow 3.0",
+        "AI Dev 25 x NYC | Samraj Moorjani: Accelerate High quality Agent Development with MLflow",
+        "Build High-Quality Agents Faster with MLflow | December 2025",
+        "\u200bBuilding Trustworthy, High-Quality AI Agents with MLflow",
+        "\u200bBuilding Trustworthy, High-Quality AI Agents with MLflow | Agentic + AI Observability Seattle"
+      ]
+    },
+    "shorts": {
+      "videos_this_year": 13,
+      "views_this_year": 4994,
+      "minutes_this_year": 13,
+      "videos_all_time": 24,
+      "views_all_time": 8267,
+      "titles": [
+        "MLflow 3.9: MLflow Assistant, powered by Claude Code",
+        "MLflow 3.9: Eval-Driven Agent Development",
+        "MLflow 3.9: MemAlign\u2014Human Feedback in Real-Time",
+        "MLflow 3.9: Track Agent Cost, Latency, & Quality with the MLflow Agent Dashboard",
+        "MLflow Conversation Simulation for AI Agents",
+        "MLflow Workspaces: How to Organize Experiments",
+        "MLflow Conversational Metrics Explained",
+        "Simplify LLMs with the MLflow AI Gateway",
+        "Stop Debugging AI Traces Manually \ud83d\uded1",
+        "New in MLflow 3.11: Unified AI Budget Controls \ud83d\udcb0",
+        "Why Do Coding Agents Need Tracing? | MLflow 3.12",
+        "This Claude Code Skill Can Hijack Your Laptop",
+        "MLflow Autolog: Trace LLM Calls in One Line | MLflow A\u2013Z: A"
+      ],
+      "titles_all_time": [
+        "MLflow Prompt Registry | 1-Minute Walkthrough",
+        "MLflow Tracing: What Is It & Why Build It?",
+        "MLflow: Type Hints for Data Validation",
+        "Accelerating ML Model Deployment with SageMaker",
+        "The Importance of Human Feedback in AI Development",
+        "Best practices for trace monitoring in GenAI production systems?",
+        "MLflow TypeScript Support",
+        "Why did Nebius choose MLflow as their experiment tracking and observability platform?",
+        "Evaluation-Driven Development | MLflow",
+        "How do assessments relate to the existing MLflow Evaluation API?",
+        "Tips for Improving Judge Reproducibility & Reliability",
+        "MLflow 3.9: MLflow Assistant, powered by Claude Code",
+        "MLflow 3.9: Eval-Driven Agent Development",
+        "MLflow 3.9: MemAlign\u2014Human Feedback in Real-Time",
+        "MLflow 3.9: Track Agent Cost, Latency, & Quality with the MLflow Agent Dashboard",
+        "MLflow Conversation Simulation for AI Agents",
+        "MLflow Workspaces: How to Organize Experiments",
+        "MLflow Conversational Metrics Explained",
+        "Simplify LLMs with the MLflow AI Gateway",
+        "Stop Debugging AI Traces Manually \ud83d\uded1",
+        "New in MLflow 3.11: Unified AI Budget Controls \ud83d\udcb0",
+        "Why Do Coding Agents Need Tracing? | MLflow 3.12",
+        "This Claude Code Skill Can Hijack Your Laptop",
+        "MLflow Autolog: Trace LLM Calls in One Line | MLflow A\u2013Z: A"
+      ]
+    },
+    "tutorials_and_series": {
+      "videos_this_year": 24,
+      "views_this_year": 271898,
+      "minutes_this_year": 303,
+      "videos_all_time": 41,
+      "views_all_time": 288279,
+      "titles": [
+        "Getting Started with MLflow: MLflow Dataset Tracking",
+        "Mastering GenAI Development with MLflow: AI Observability, Evaluation, Debugging, and Deployment",
+        "Getting Started with MLflow for GenAI: Setup, Tracking, and MLflow UI (Notebook 1.1)",
+        "LLM Experiment Tracking: Logging Parameters, Metrics, and Costs with MLflow (Notebook 1.2)",
+        "MLflow Tracing: Debugging & AI Observability for GenAI (Notebook 1.3)",
+        "Advanced MLflow Tracing: Manual Spans, RAG, and Agentic Workflows (Notebook 1.4)",
+        "MLflow Prompt Management: Versioning, Registries, and GenAI Lifecycles (Notebook 1.5)",
+        "MLflow Demo: Automatic Issue Detection for AI Agents",
+        "Advanced MLflow Tracing: Framework Integrations with LangChain, LlamaIndex, LangGraph (Notebook 1.6)",
+        "MLflow Agent Evaluation: Judges, Scorers & Multi-Turn Sessions (Notebook 1.7)",
+        "MLflow Prompt Optimization with GEPA: Training Data, Scorers & Registry Versioning (Notebook 1.8)",
+        "Build a Complete RAG Application: End-to-End Tracing, Performance & RAGAS Evaluation (Notebook 1.9)",
+        "Part 2: Align a Custom LLM Judge with SME Feedback using MLflow | MemAlign & the Alignment Lifecycle",
+        "Stop Reviewing AI Traces in Spreadsheets | MLflow Review Queues",
+        "MLflow MCP Registry: Register, Version, and Manage Custom MCP Servers",
+        "MLflow MCP Server Tutorial: Query Traces with Python and Natural Language",
+        "MLflow Autolog: Trace LLM Calls in One Line | MLflow A\u2013Z: A",
+        "Budgets: Control LLM Spend in MLflow | MLflow A-Z: B",
+        "MLflow Control Plane: Govern LLM Traffic in AI Gateway | MLflow A\u2013Z: C",
+        "MLflow Dataset Tracking: Version Training and Eval Data | MLflow A\u2013Z: D",
+        "Experiments: Experiment Tracking for GenAI  | MLflow A-Z: E",
+        "Feedback: Annotate LLM Traces with Human Experts | MLflow A-Z: F",
+        "Hallucination: Measure Faithfulness and Groundedness | MLflow A-Z: H",
+        "Integrations: LangChain, LangGraph, CrewAI, and DSPy | MLflow A-Z: I"
+      ],
+      "titles_all_time": [
+        "#7 Create Your Own Invoice Extractor |  Finetuning Vision language models",
+        "#6 Create Your Own Invoice Extractor |  Optimize Inference with VLLM",
+        "#9 Create Your Own Invoice Extractor |  Recap & Conclusions",
+        "MLflow Prompt Registry",
+        "MLflow Tracing: Introduction & Tutorial",
+        "MLflow Prompt Optimization Demo",
+        "#1 Introduction  to invoice extraction using OpenAI GPT5 and MLflow 3",
+        "#2 Setting Up MLflow and OpenAI",
+        "#3 Prompt Engineering & MLflow Prompt Management",
+        "#4 Preparing Data for Inference",
+        "#5 Evaluating Invoice Extraction using MLflow",
+        "#6 MLflow Tracing: Track Your LLM Calls",
+        "#7 Logging model level metrics",
+        "#8 Choosing the Best GPT-5 Model Using MLflow Metrics",
+        "Getting Started with Mlflow: Prompt Optimization",
+        "Getting Started with Mlflow: Logging GenAI Models as Code",
+        "MLflow 3.7 Release: Key Features & Multi-turn Conversation Evaluation Demo",
+        "Getting Started with MLflow: MLflow Dataset Tracking",
+        "Mastering GenAI Development with MLflow: AI Observability, Evaluation, Debugging, and Deployment",
+        "Getting Started with MLflow for GenAI: Setup, Tracking, and MLflow UI (Notebook 1.1)",
+        "LLM Experiment Tracking: Logging Parameters, Metrics, and Costs with MLflow (Notebook 1.2)",
+        "MLflow Tracing: Debugging & AI Observability for GenAI (Notebook 1.3)",
+        "Advanced MLflow Tracing: Manual Spans, RAG, and Agentic Workflows (Notebook 1.4)",
+        "MLflow Prompt Management: Versioning, Registries, and GenAI Lifecycles (Notebook 1.5)",
+        "MLflow Demo: Automatic Issue Detection for AI Agents",
+        "Advanced MLflow Tracing: Framework Integrations with LangChain, LlamaIndex, LangGraph (Notebook 1.6)",
+        "MLflow Agent Evaluation: Judges, Scorers & Multi-Turn Sessions (Notebook 1.7)",
+        "MLflow Prompt Optimization with GEPA: Training Data, Scorers & Registry Versioning (Notebook 1.8)",
+        "Build a Complete RAG Application: End-to-End Tracing, Performance & RAGAS Evaluation (Notebook 1.9)",
+        "Part 2: Align a Custom LLM Judge with SME Feedback using MLflow | MemAlign & the Alignment Lifecycle",
+        "Stop Reviewing AI Traces in Spreadsheets | MLflow Review Queues",
+        "MLflow MCP Registry: Register, Version, and Manage Custom MCP Servers",
+        "MLflow MCP Server Tutorial: Query Traces with Python and Natural Language",
+        "MLflow Autolog: Trace LLM Calls in One Line | MLflow A\u2013Z: A",
+        "Budgets: Control LLM Spend in MLflow | MLflow A-Z: B",
+        "MLflow Control Plane: Govern LLM Traffic in AI Gateway | MLflow A\u2013Z: C",
+        "MLflow Dataset Tracking: Version Training and Eval Data | MLflow A\u2013Z: D",
+        "Experiments: Experiment Tracking for GenAI  | MLflow A-Z: E",
+        "Feedback: Annotate LLM Traces with Human Experts | MLflow A-Z: F",
+        "Hallucination: Measure Faithfulness and Groundedness | MLflow A-Z: H",
+        "Integrations: LangChain, LangGraph, CrewAI, and DSPy | MLflow A-Z: I"
+      ]
+    }
+  },
+  "rhythm": {
+    "videos_by_month": {
+      "2026-02": 13,
+      "2026-03": 7,
+      "2026-04": 6,
+      "2026-05": 4,
+      "2026-06": 2,
+      "2026-07": 4,
+      "2026-08": 2,
+      "2026-09": 4,
+      "2026-10": 2,
+      "2026-11": 6,
+      "2026-12": 2
+    },
+    "busiest_month": "2026-02"
+  },
+  "top_viewed": [
+    {
+      "title": "MLflow Demo: Automatic Issue Detection for AI Agents",
+      "views": 245483,
+      "url": "https://www.youtube.com/watch?v=Fb5q8Eunw1U",
+      "upload_date": "2026-04-14",
+      "playlists": [
+        "MLflow Tutorials"
+      ]
+    },
+    {
+      "title": "Getting Started with MLflow for GenAI: Setup, Tracking, and MLflow UI (Notebook 1.1)",
+      "views": 3045,
+      "url": "https://www.youtube.com/watch?v=IzUDKJlDo7Q",
+      "upload_date": "2026-02-25",
+      "playlists": [
+        "Series: Mastering GenAI Development with MLflow"
+      ]
+    },
+    {
+      "title": "Mastering GenAI Development with MLflow: AI Observability, Evaluation, Debugging, and Deployment",
+      "views": 2951,
+      "url": "https://www.youtube.com/watch?v=2XAa6zuyU6w",
+      "upload_date": "2026-02-25",
+      "playlists": [
+        "Series: Mastering GenAI Development with MLflow"
+      ]
+    },
+    {
+      "title": "Build a Complete RAG Application: End-to-End Tracing, Performance & RAGAS Evaluation (Notebook 1.9)",
+      "views": 2947,
+      "url": "https://www.youtube.com/watch?v=_fKBGr5_Gdw",
+      "upload_date": "2026-06-30",
+      "playlists": [
+        "Series: Mastering GenAI Development with MLflow"
+      ]
+    },
+    {
+      "title": "MLflow Agent Evaluation: Judges, Scorers & Multi-Turn Sessions (Notebook 1.7)",
+      "views": 2936,
+      "url": "https://www.youtube.com/watch?v=WvTqW6grGmY",
+      "upload_date": "2026-05-11",
+      "playlists": [
+        "Series: Mastering GenAI Development with MLflow"
+      ]
+    },
+    {
+      "title": "MLflow Tracing: Debugging & AI Observability for GenAI (Notebook 1.3)",
+      "views": 2372,
+      "url": "https://www.youtube.com/watch?v=npiKufwkyoo",
+      "upload_date": "2026-03-18",
+      "playlists": [
+        "Series: Mastering GenAI Development with MLflow"
+      ]
+    },
+    {
+      "title": "LLM Experiment Tracking: Logging Parameters, Metrics, and Costs with MLflow (Notebook 1.2)",
+      "views": 2118,
+      "url": "https://www.youtube.com/watch?v=ykjYM3r0X8o",
+      "upload_date": "2026-02-25",
+      "playlists": [
+        "Series: Mastering GenAI Development with MLflow"
+      ]
+    },
+    {
+      "title": "Getting Started with MLflow: MLflow Dataset Tracking",
+      "views": 2035,
+      "url": "https://www.youtube.com/watch?v=BoTbLWWV-wA",
+      "upload_date": "2026-02-09",
+      "playlists": [
+        "Getting Started with MLflow",
+        "MLflow Ambassadors"
+      ]
+    },
+    {
+      "title": "Part 1: Evaluate a RAG Agent End-to-End with MLflow | Traces, Ground Truth & Multi-Framework Scorers",
+      "views": 1745,
+      "url": "https://www.youtube.com/watch?v=4wqkHroNGFQ",
+      "upload_date": "2026-05-18",
+      "playlists": [
+        "MLflow Ambassadors"
+      ]
+    },
+    {
+      "title": "MLflow Prompt Management: Versioning, Registries, and GenAI Lifecycles (Notebook 1.5)",
+      "views": 1546,
+      "url": "https://www.youtube.com/watch?v=Cc8lLHJ03DI",
+      "upload_date": "2026-04-13",
+      "playlists": [
+        "Series: Mastering GenAI Development with MLflow"
+      ]
+    }
+  ],
+  "longest": [
+    {
+      "title": "What\u2019s New in MLflow: September 2026 Roundup",
+      "minutes": 71,
+      "url": "https://www.youtube.com/watch?v=f9d4sVBHg5Q"
+    },
+    {
+      "title": "What\u2019s New in MLflow: November 2026 Roundup",
+      "minutes": 68,
+      "url": "https://www.youtube.com/watch?v=W-9nijX6ekE"
+    },
+    {
+      "title": "Deep Dive into MLflow 3.12 Features for AI Observability and Quality",
+      "minutes": 68,
+      "url": "https://www.youtube.com/watch?v=A1aNFvApZv8"
+    },
+    {
+      "title": "What\u2019s New in MLflow: July 2026 Roundup",
+      "minutes": 65,
+      "url": "https://www.youtube.com/watch?v=RvTRyHr90zQ"
+    },
+    {
+      "title": "Deep Dive into MLflow 3.9 Features for Agent Observability and Quality",
+      "minutes": 64,
+      "url": "https://www.youtube.com/watch?v=2-A3Z_uQsYQ"
+    }
+  ],
+  "unfiled_this_year": [
+    {
+      "title": "Multi-Agent Supervisor Pattern: LangGraph Routing, Tracing & Evaluation (Notebook 1.10)",
+      "url": "https://www.youtube.com/watch?v=_qMwucBc-B4",
+      "upload_date": "2026-08-04"
+    },
+    {
+      "title": "What\u2019s New in MLflow: September 2026 Roundup",
+      "url": "https://www.youtube.com/watch?v=f9d4sVBHg5Q",
+      "upload_date": "2026-09-10"
+    },
+    {
+      "title": "GenAI Evaluation: Measure Groundedness, Relevance, and Safety | MLflow A-Z: G",
+      "url": "https://www.youtube.com/watch?v=hbBtksv7GS8",
+      "upload_date": "2026-11-24"
+    },
+    {
+      "title": "How to Trace and Debug AI Coding Agents with Omnigent and MLflow",
+      "url": "https://www.youtube.com/watch?v=vvJTyd-egsY",
+      "upload_date": "2026-08-31"
+    }
+  ]
+}

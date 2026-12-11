@@ -1,0 +1,3 @@
+# Raw API pulls. Reproducible with the pullers, large, and they go stale --
+# the reviewed artefacts in out/ are what matters.
+cache/

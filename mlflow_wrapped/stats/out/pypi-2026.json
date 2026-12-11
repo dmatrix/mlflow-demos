@@ -1,0 +1,136 @@
+{
+  "meta": {
+    "year": 2026,
+    "window": {
+      "from": "2026-01-01",
+      "through": "2026-12-10"
+    },
+    "generated_at": "2026-12-10T19:14:55+00:00",
+    "source": "ClickHouse public PyPI dataset (mirror of BigQuery bigquery-public-data.pypi.file_downloads), queried as the public read-only `play` user",
+    "cross_check": {
+      "ran": true,
+      "window": {
+        "from": "2026-06-12",
+        "through": "2026-12-09"
+      },
+      "pypistats_without_mirrors": 178620579,
+      "clickhouse": 180424325,
+      "relative_delta": 0.0101,
+      "tolerance": 0.05,
+      "passed": true,
+      "note": "pypistats excludes mirror traffic while this dataset counts it; mirrors are a rounding error for MLflow, so a small gap is expected"
+    },
+    "do_not_sum": "Do NOT add these packages together. The released `mlflow` declares mlflow-skinny and mlflow-tracing as dependencies, so one `pip install mlflow` writes a download row for all three. Summing them triple-counts the same install.",
+    "caveats": [
+      "A PyPI download is a file fetch, not a user. CI re-installs, Docker builds and mirrors all count; it measures reach, not people.",
+      "Counts include mirror traffic. For MLflow that is a rounding error (bandersnatch is well under 0.1%).",
+      "The headline figure is the `mlflow` package alone, which is what people normally mean by MLflow downloads."
+    ]
+  },
+  "headline": {
+    "package": "mlflow",
+    "downloads": 362474814,
+    "prior_year_same_window": 229749282,
+    "yoy_growth_pct": 57.8,
+    "all_time": 1246383032,
+    "first_seen": "2018-05-25"
+  },
+  "packages": {
+    "mlflow": {
+      "downloads": 362474814,
+      "prior_year_same_window": 229749282,
+      "yoy_growth_pct": 57.8,
+      "all_time": 1246383032,
+      "first_seen": "2018-05-25",
+      "by_month": {
+        "2026-01": 28264197,
+        "2026-02": 31673841,
+        "2026-03": 33356283,
+        "2026-04": 35755126,
+        "2026-05": 38203520,
+        "2026-06": 39255847,
+        "2026-07": 42725005,
+        "2026-08": 39677942,
+        "2026-09": 20849038,
+        "2026-10": 21323437,
+        "2026-11": 23858852,
+        "2026-12": 7531726
+      },
+      "dependency_note": "top-level; pulls in mlflow-skinny and mlflow-tracing"
+    },
+    "mlflow-skinny": {
+      "downloads": 391676534,
+      "prior_year_same_window": 218687088,
+      "yoy_growth_pct": 79.1,
+      "all_time": 763210932,
+      "first_seen": "2021-02-20",
+      "by_month": {
+        "2026-01": 28960532,
+        "2026-02": 29782328,
+        "2026-03": 35974795,
+        "2026-04": 38334823,
+        "2026-05": 39187065,
+        "2026-06": 42424626,
+        "2026-07": 43994491,
+        "2026-08": 41132620,
+        "2026-09": 25849804,
+        "2026-10": 27455450,
+        "2026-11": 29525115,
+        "2026-12": 9054885
+      },
+      "dependency_note": "also downloaded as a dependency of mlflow"
+    },
+    "mlflow-tracing": {
+      "downloads": 197463025,
+      "prior_year_same_window": 27597888,
+      "yoy_growth_pct": 615.5,
+      "all_time": 231154371,
+      "first_seen": "2025-04-30",
+      "by_month": {
+        "2026-01": 11122423,
+        "2026-02": 11655652,
+        "2026-03": 14366724,
+        "2026-04": 16042980,
+        "2026-05": 18206137,
+        "2026-06": 20933706,
+        "2026-07": 23169011,
+        "2026-08": 24610364,
+        "2026-09": 15557546,
+        "2026-10": 16392877,
+        "2026-11": 19197219,
+        "2026-12": 6208386
+      },
+      "dependency_note": "also downloaded as a dependency of mlflow (recent versions)"
+    }
+  },
+  "installers": {
+    "by_installer": {
+      "pip": 246985472,
+      "uv": 107302012,
+      "poetry": 3946406,
+      "unknown": 2776994,
+      "Bazel": 528231,
+      "Nexus": 487559,
+      "requests": 313399,
+      "Browser": 91101,
+      "bandersnatch": 56362,
+      "devpi": 5646,
+      "conda": 748,
+      "Artifactory": 571,
+      "pdm": 494,
+      "wv": 324,
+      "setuptools": 275,
+      "OS": 58,
+      "Homebrew": 2,
+      "pip\u200b": 1
+    },
+    "pip": 246985472,
+    "uv": 107302012,
+    "uv_share_pct": 30.3
+  },
+  "trend_warning": {
+    "largest_month_over_month_drop_pct": 45.7,
+    "month": "2026-09",
+    "note": "Per-day install rate for `mlflow`, so a short final month does not register as a decline. A large drop here means the annual total is still up but the year did not end on momentum -- do not narrate this as accelerating growth. All of PyPI dipped in the same period, so the cause is at least partly ecosystem-wide."
+  }
+}
