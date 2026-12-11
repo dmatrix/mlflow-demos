@@ -30,6 +30,7 @@ import json
 import pathlib
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from collections import Counter, defaultdict
@@ -67,17 +68,39 @@ OG_TITLE = re.compile(r'<meta property="og:title" content="(.*?)"')
 SUBSCRIBERS = re.compile(r'"([0-9.,]+[KMB]?) subscribers"')
 
 
+class RateLimited(RuntimeError):
+    """YouTube is throttling this client.
+
+    Raised rather than swallowed because the alternative is silent and dangerous:
+    a throttled run used to return no upload dates, every video got dropped, and
+    the fact sheet reported a confident "0 videos published" for a channel that
+    had published all year. A hard failure is the only safe response -- rerun when
+    the block clears, which usually takes minutes to a few hours.
+    """
+
+
 def fetch(url: str, tries: int = 3) -> str:
     """GET a page as text. Nothing about the caller is sent beyond a generic UA."""
     last: Exception | None = None
-    for _ in range(tries):
+    for attempt in range(tries):
         try:
             req = urllib.request.Request(
                 url, headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"})
             with urllib.request.urlopen(req, timeout=30) as resp:
+                final = resp.geturl()
+                # A throttled request is answered with a 302 to google.com/sorry,
+                # which then 429s. Catch both shapes.
+                if "/sorry/" in final or "google.com/sorry" in final:
+                    raise RateLimited(f"throttled: {url} redirected to {final}")
                 return resp.read().decode("utf-8", errors="replace")
-        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError) as exc:
+        except urllib.error.HTTPError as exc:
+            if exc.code == 429:
+                raise RateLimited(f"throttled: HTTP 429 for {url}") from exc
             last = exc
+        except (urllib.error.URLError, TimeoutError) as exc:
+            last = exc
+        if attempt < tries - 1:
+            time.sleep(1.5 * (attempt + 1))
     raise RuntimeError(f"could not fetch {url}: {last}")
 
 
@@ -192,10 +215,8 @@ def video_meta(vid: str, use_cache: bool) -> dict | None:
             return json.loads(cache.read_text())
         except json.JSONDecodeError:
             pass
-    try:
-        html = fetch(f"https://www.youtube.com/watch?v={vid}")
-    except RuntimeError:
-        return None
+    # A RateLimited here must propagate: see the class docstring.
+    html = fetch(f"https://www.youtube.com/watch?v={vid}")
 
     date = UPLOAD_DATE.search(html)
     views = VIEW_COUNT.search(html)
@@ -216,16 +237,41 @@ def video_meta(vid: str, use_cache: bool) -> dict | None:
     return meta
 
 
+# Share of video pages that may fail to parse before the run is treated as
+# unreliable. A handful of private or region-blocked videos is normal; most of the
+# channel failing means we are being throttled or the markup changed.
+MAX_UNPARSEABLE_SHARE = 0.15
+
+
 def fetch_all_videos(vids: list[str], use_cache: bool) -> dict[str, dict]:
     out: dict[str, dict] = {}
     done = 0
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        for meta in pool.map(lambda v: video_meta(v, use_cache), vids):
+    unparseable: list[str] = []
+    # 3 workers, not 6. Bulk-fetching a couple of hundred watch pages is what
+    # trips YouTube's throttle in the first place.
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        for vid, meta in zip(vids, pool.map(lambda v: video_meta(v, use_cache), vids)):
             done += 1
             if meta:
                 out[meta["video_id"]] = meta
+            else:
+                unparseable.append(vid)
             if done % 20 == 0 or done == len(vids):
-                print(f"  {done}/{len(vids)} videos")
+                print(f"  {done}/{len(vids)} videos"
+                      + (f", {len(unparseable)} unparseable" if unparseable else ""))
+
+    if vids and len(unparseable) / len(vids) > MAX_UNPARSEABLE_SHARE:
+        raise RuntimeError(
+            f"{len(unparseable)} of {len(vids)} video pages yielded no upload date "
+            f"({len(unparseable) / len(vids):.0%}, over the "
+            f"{MAX_UNPARSEABLE_SHARE:.0%} threshold).\n"
+            "Refusing to emit stats from this run: a previous version of this "
+            "script would have reported '0 videos published' instead. Likely "
+            "throttling (rerun later) or changed markup (check the regexes)."
+        )
+    if unparseable:
+        print(f"  note: {len(unparseable)} videos had no parseable upload date, "
+              "within tolerance -- usually private or removed")
     return out
 
 
@@ -418,7 +464,20 @@ def main() -> int:
     ap.add_argument("--no-cache", action="store_true")
     args = ap.parse_args()
 
-    stats = build(args.year, not args.no_cache)
+    try:
+        stats = build(args.year, not args.no_cache)
+    except RateLimited as exc:
+        print(
+            f"\nerror: {exc}\n\n"
+            "YouTube is throttling this client. This happens after a few hundred\n"
+            "watch-page fetches and usually clears in minutes to a few hours.\n\n"
+            "Nothing was written. Rerun `python3 mlflow_youtube_stats.py --year "
+            f"{args.year}` later; cached videos are reused, so a retry only\n"
+            "fetches what is still missing.",
+            file=sys.stderr,
+        )
+        return 2
+
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUT_DIR / f"youtube-{args.year}.json").write_text(json.dumps(stats, indent=2) + "\n")
     (OUT_DIR / f"youtube-factsheet-{args.year}.md").write_text(factsheet(stats))
